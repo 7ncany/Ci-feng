@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>《詞鋒破陣》v3.0 — 詩韻特效與水墨雅集版</title>
+  <title>《詞鋒破陣》v4.0 — 群英風華與水墨絕技版</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
@@ -358,7 +358,7 @@
   'use strict';
 
   /* ============================================================================
-   * 一、 靜態資料表（五大詞人 + 岳飛、24 張《宋詞三百首》詞句卡、八大意象）
+   * 一、 靜態資料表（六大詞人專屬外觀配置、24 張《宋詞三百首》詞句卡、八大意象）
    * ============================================================================ */
 
   const IMAGERY_LIST = ['風雨', '明月', '江海', '霜雪', '杯酒', '金戈', '離愁', '孤舟'];
@@ -381,7 +381,6 @@
     { id: 'wind_sorrow', name: '更能消幾番風雨', src: '辛棄疾〈摸魚兒·淳熙己亥…〉', req: { '風雨': 2, '離愁': 2 }, desc: '離愁目標死亡觸發連鎖墨雨箭並傳染 DOT。' }
   ];
 
-  // 每張卡皆補上 fx（專屬視覺特效類型）
   const WORD_CARDS = [
     { id: 'da_jiang', name: '江海寄餘生', short: '江海', rarity: 2, tags: ['江海'], type: 'wave', fx: 'wave_crest', cd: 1.95, dmg: 44, radius: 36, waveLife: 0.75, knockback: 220, color: '#2c7a7b', src: '蘇軾〈臨江仙·夜飲東坡〉', desc: '朝最近敵向推出一道江水浪頭，擊退並沖刷路徑敵人。' },
     { id: 'que_yue', name: '缺月掛疏桐', short: '缺月', rarity: 1, tags: ['明月'], type: 'projectile', fx: 'crescent', cd: 1.15, dmg: 29, speed: 440, pierce: 2, color: '#c59b27', src: '蘇軾〈卜算子·缺月掛疏桐〉', desc: '射出清冷穿透月光波，3級改為雙發月光。' },
@@ -409,13 +408,50 @@
     { id: 'gu_fan', name: '千里煙波', short: '煙波', rarity: 2, tags: ['孤舟', '江海'], type: 'pierce_blade', fx: 'water_lance', cd: 1.62, dmg: 36, radius: 24, pierce: 6, color: '#2c7a7b', src: '柳永〈雨霖鈴〉', desc: '射出穿透煙波水刃，每穿透一敵傷害 +10%。' }
   ];
 
+  // 六大詞人專屬配色、法寶與服飾細節
   const POETS = [
-    { id: 'sushi', name: '蘇軾', title: '東坡', prop: 'hat', signatureCardId: 'da_jiang', initTags: { '江海': 1, '杯酒': 1 }, passiveName: '曠達', passiveDesc: '觸發【杯酒】時移速 +20%（2.5s）。', color: '#2c7a7b', speed: 195, pickupRange: 75 },
-    { id: 'liqingzhao', name: '李清照', title: '易安', prop: 'hairpin', signatureCardId: 'leng_leng', initTags: { '離愁': 1, '風雨': 1 }, passiveName: '易安', passiveDesc: 'DOT 與減速 +30%，DOT 敵死留墨跡。', color: '#6b46c1', speed: 190, pickupRange: 80 },
-    { id: 'xinqiji', name: '辛棄疾', title: '稼軒', prop: 'sword', signatureCardId: 'zui_li', initTags: { '金戈': 1, '杯酒': 1 }, passiveName: '稼軒', passiveDesc: '擊殺疊豪氣（最高30層，增傷與範圍）。', color: '#b33a2b', speed: 200, pickupRange: 72 },
-    { id: 'liuyong', name: '柳永', title: '屯田', prop: 'fan', signatureCardId: 'yang_liu', initTags: { '明月': 1, '孤舟': 1 }, passiveName: '行旅', passiveDesc: '移動每 350px 射出殘月刃並增拾取範圍。', color: '#c59b27', speed: 208, pickupRange: 85 },
-    { id: 'yanshu', name: '晏殊', title: '元獻', prop: 'jade', signatureCardId: 'wu_ke', initTags: { '風雨': 1, '離愁': 1 }, passiveName: '春風', passiveDesc: '升級選牌時加速 +25% 並震開近敵。', color: '#b83280', speed: 195, pickupRange: 82 },
-    { id: 'yuefei', name: '岳飛', title: '武穆', prop: 'spear', signatureCardId: 'chui_jiao', initTags: { '金戈': 1, '風雨': 1 }, passiveName: '精忠', passiveDesc: '受創後 4 秒內全傷害 +35%。', color: '#9b2c2c', speed: 198, pickupRange: 76 }
+    {
+      id: 'sushi', name: '蘇軾', title: '東坡', prop: 'hat',
+      appearanceDesc: '高頂雙層東坡巾・青衫廣袖・腰懸赤紅酒葫蘆',
+      signatureCardId: 'da_jiang', initTags: { '江海': 1, '杯酒': 1 },
+      passiveName: '曠達', passiveDesc: '觸發【杯酒】時移速 +20%（2.5s）。',
+      color: '#236b6c', robeTrim: '#d97706', speed: 195, pickupRange: 75
+    },
+    {
+      id: 'liqingzhao', name: '李清照', title: '易安', prop: 'hairpin',
+      appearanceDesc: '凌雲高髻金步搖・藕荷流仙長裙・素手執狼毫',
+      signatureCardId: 'leng_leng', initTags: { '離愁': 1, '風雨': 1 },
+      passiveName: '易安', passiveDesc: 'DOT 與減速 +30%，DOT 敵死留墨跡。',
+      color: '#6b46c1', robeTrim: '#f6ad55', speed: 190, pickupRange: 80
+    },
+    {
+      id: 'xinqiji', name: '辛棄疾', title: '稼軒', prop: 'sword',
+      appearanceDesc: '烈紅英雄束髮巾・玄鐵肩甲披風・背負雙股吳鉤',
+      signatureCardId: 'zui_li', initTags: { '金戈': 1, '杯酒': 1 },
+      passiveName: '稼軒', passiveDesc: '擊殺疊豪氣（最高30層，增傷與範圍）。',
+      color: '#a82e20', robeTrim: '#ecc94b', speed: 200, pickupRange: 72
+    },
+    {
+      id: 'liuyong', name: '柳永', title: '屯田', prop: 'fan',
+      appearanceDesc: '白衣儒生折角巾・金邊青衫・手持灑金摺扇',
+      signatureCardId: 'yang_liu', initTags: { '明月': 1, '孤舟': 1 },
+      passiveName: '行旅', passiveDesc: '移動每 350px 射出殘月刃並增拾取範圍。',
+      color: '#b7891c', robeTrim: '#fefcbf', speed: 208, pickupRange: 85
+    },
+    {
+      id: 'yanshu', name: '晏殊', title: '元獻', prop: 'jade',
+      appearanceDesc: '雙翅宰相烏紗冠・絳紫錦緞朝袍・腰佩翠玉環',
+      signatureCardId: 'wu_ke', initTags: { '風雨': 1, '離愁': 1 },
+      passiveName: '春風', passiveDesc: '升級選牌時加速 +25% 並震開近敵。',
+      color: '#9e286b', robeTrim: '#68d391', speed: 195, pickupRange: 82
+    },
+    {
+      id: 'yuefei', name: '岳飛', title: '武穆', prop: 'spear',
+      appearanceDesc: '銀盔朱纓帥字旗・魚鱗明光重鎧・手持丈八瀝泉槍',
+      signatureCardId: 'chui_jiao', initTags: { '金戈': 1, '風雨': 1 },
+      passiveName: '精忠', passiveDesc: '受創後 4 秒內全傷害 +35%。',
+      color: '#7f1d1d', robeTrim: '#e2e8f0', speed: 198, pickupRange: 76
+    }
   ];
 
   const BOSS_TEMPLATES = [
@@ -432,7 +468,7 @@
   };
 
   /* ============================================================================
-   * 二、 遊戲狀態與初始化（含輕量粒子物件池，確保手機滿怪依舊流暢）
+   * 二、 遊戲狀態與初始化
    * ============================================================================ */
 
   const canvas = document.getElementById('gameCanvas');
@@ -490,7 +526,7 @@
       player: {
         x: 0,
         y: 0,
-        radius: 16,
+        radius: 17,
         facingX: 1,
         facingY: 0,
         walkPhase: 0,
@@ -552,7 +588,7 @@
       enemyProjectiles: [],
       zones: [],
       beams: [],
-      particles: [], // 輕量水墨/火花粒子（上限 110）
+      particles: [],
       pickups: [],
       floatTexts: [],
       inkSplatters: [],
@@ -573,10 +609,10 @@
     return r;
   }
 
-  /* 輕量粒子生成（嚴格控管總數 <= 110，保證手機零掉幀） */
-  function spawnParticles(r, x, y, color, count = 4, speed = 90, size = 3, life = 0.28) {
+  /* 輕量水墨／流光粒子（支援多種形狀：圓墨點、書法飛白、花瓣、冰晶） */
+  function spawnParticles(r, x, y, color, count = 4, speed = 90, size = 3, life = 0.28, shape = 'dot') {
     if (!r) return;
-    const room = 110 - r.particles.length;
+    const room = 135 - r.particles.length;
     if (room <= 0) return;
     const actual = Math.min(count, room);
     for (let i = 0; i < actual; i++) {
@@ -586,8 +622,11 @@
         x, y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 10,
         size: size * (0.7 + Math.random() * 0.6),
         color,
+        shape,
         life: life * (0.75 + Math.random() * 0.45),
         maxLife: life
       });
@@ -649,7 +688,7 @@
         if (!silent && !r.milestones.dualIds.has(ds.id)) {
           r.milestones.dualIds.add(ds.id);
           pushCenterBanner(`雙意象交匯：「${ds.name}」覺醒！`, 'dual');
-          spawnParticles(r, r.player.x, r.player.y, '#c59b27', 12, 140, 4, 0.42);
+          spawnParticles(r, r.player.x, r.player.y, '#c59b27', 14, 150, 4.2, 0.45, 'spark');
         }
       }
     });
@@ -671,8 +710,8 @@
     }
     if (!silent && !r.milestones.tier6 && maxTierReached >= 6) {
       r.milestones.tier6 = true;
-      spawnBeam(r, { type: 'nova', x: r.player.x, y: r.player.y, radius: 260, color: '#b33a2b', life: 0.42 });
-      spawnParticles(r, r.player.x, r.player.y, '#b33a2b', 14, 180, 4.5, 0.45);
+      spawnBeam(r, { type: 'nova', fx: 'gold_ring', x: r.player.x, y: r.player.y, radius: 260, color: '#b33a2b', life: 0.45 });
+      spawnParticles(r, r.player.x, r.player.y, '#b33a2b', 16, 190, 4.8, 0.48, 'spark');
       damageEnemiesInCircle(r, r.player.x, r.player.y, 260, 80 * getAtkMult(r), 260, [topTag], null);
       pushCenterBanner(`六境化神・【${topTag}】極境共鳴！`, 'poem');
       triggerScreenShake(r, 0.35, 6);
@@ -744,7 +783,7 @@
       p.lives += 1;
       r.healsCount += 1;
       addFloatText(p.x, p.y - 28, `${sourceLabel} +1命`, '#2f855a');
-      spawnParticles(r, p.x, p.y, '#2f855a', 8, 90, 3.5, 0.35);
+      spawnParticles(r, p.x, p.y, '#2f855a', 10, 95, 3.8, 0.38, 'spark');
     } else {
       r.xp += 15;
       addFloatText(p.x, p.y - 28, '滿血・經驗 +15', '#c59b27');
@@ -838,8 +877,8 @@
     if (r.poet.id !== 'yanshu' || r.yanTriggeredThisLevelUp) return;
     r.yanTriggeredThisLevelUp = true;
     r.player.yanBuffTimer = 4.0;
-    spawnBeam(r, { type: 'nova', x: r.player.x, y: r.player.y, radius: 120, color: '#b83280', life: 0.35 });
-    spawnParticles(r, r.player.x, r.player.y, '#b83280', 8, 120, 3.5, 0.32);
+    spawnBeam(r, { type: 'nova', fx: 'petal_burst', x: r.player.x, y: r.player.y, radius: 120, color: '#b83280', life: 0.38 });
+    spawnParticles(r, r.player.x, r.player.y, '#b83280', 10, 130, 4.0, 0.36, 'petal');
     damageEnemiesInCircle(r, r.player.x, r.player.y, 120, 42 * getAtkMult(r), 200, ['風雨'], 'wu_ke');
   }
 
@@ -1155,7 +1194,7 @@
         enemy.chillTimer = 0;
         enemy.freezeTimer = 1.5;
         enemy.freezeImmunityTimer = 2.5;
-        spawnParticles(r, enemy.x, enemy.y, '#63b3ed', 5, 70, 3, 0.26);
+        spawnParticles(r, enemy.x, enemy.y, '#63b3ed', 6, 80, 3.2, 0.30, 'diamond');
       }
     }
   }
@@ -1191,7 +1230,6 @@
     enemy.hitFlash = 0.09;
     recordDamage(r, sourceCardId, finalDmg);
 
-    // 暴擊或首領受擊時顯示輕量化傷害跳字（控制總數避免洗畫面）
     if ((isCrit || enemy.isBoss) && r.floatTexts.length < 22 && Math.random() < (isCrit ? 0.85 : 0.45)) {
       addFloatText(
         enemy.x + (Math.random() - 0.5) * 14,
@@ -1230,8 +1268,7 @@
     r.kills += 1;
     r.enemyKillBreakdown[enemy.name] = (r.enemyKillBreakdown[enemy.name] || 0) + 1;
 
-    // 擊殺淡墨爆散粒子
-    spawnParticles(r, enemy.x, enemy.y, enemy.isBoss ? '#c59b27' : '#29221d', enemy.isBoss ? 14 : 3, enemy.isBoss ? 160 : 75, enemy.isBoss ? 4.5 : 2.6, 0.26);
+    spawnParticles(r, enemy.x, enemy.y, enemy.isBoss ? '#c59b27' : '#29221d', enemy.isBoss ? 16 : 4, enemy.isBoss ? 170 : 80, enemy.isBoss ? 4.8 : 2.8, 0.28, enemy.isBoss ? 'spark' : 'dot');
 
     const wineCardSlot = r.slots.find(s => s.cardId === 'ba_jiu');
     if (wineCardSlot && wineCardSlot.level >= 3 && enemy.isBoss && r.player.wineHealCdTimer <= 0 && Math.random() < 0.20) {
@@ -1251,14 +1288,14 @@
     }
 
     if (r.activeSynergies['金戈'] >= 6 && r.kills % 12 === 0) {
-      spawnBeam(r, { type: 'nova', fx: 'gold_ring', x: r.player.x, y: r.player.y, radius: 150, color: '#9b2c2c', life: 0.35 });
+      spawnBeam(r, { type: 'nova', fx: 'gold_ring', x: r.player.x, y: r.player.y, radius: 150, color: '#9b2c2c', life: 0.38 });
       damageEnemiesInCircle(r, r.player.x, r.player.y, 150, 60 * getAtkMult(r), 220, ['金戈'], sourceCardId);
     }
 
     if (r.activeSynergies['霜雪'] >= 6 && (enemy.freezeTimer > 0 || enemy.chillStacks > 0)) {
       const shatterRad = 78 * (1 + (r.synergyBoosts['霜雪'] || 0) * 0.20);
-      spawnBeam(r, { type: 'nova', fx: 'frost_burst', x: enemy.x, y: enemy.y, radius: shatterRad, color: '#63b3ed', life: 0.28 });
-      spawnParticles(r, enemy.x, enemy.y, '#63b3ed', 6, 110, 3.2, 0.28);
+      spawnBeam(r, { type: 'nova', fx: 'frost_burst', x: enemy.x, y: enemy.y, radius: shatterRad, color: '#63b3ed', life: 0.32 });
+      spawnParticles(r, enemy.x, enemy.y, '#63b3ed', 8, 125, 3.6, 0.32, 'diamond');
       damageEnemiesInCircle(r, enemy.x, enemy.y, shatterRad, 40 * getAtkMult(r), 100, ['霜雪'], sourceCardId, 1);
     }
 
@@ -1271,7 +1308,7 @@
           r.projectiles.push({
             x: enemy.x, y: enemy.y, vx: Math.cos(ang) * 340, vy: Math.sin(ang) * 340,
             radius: 6, fx: 'rain_needle', dmg: 22 * getAtkMult(r), pierce: 2, life: 1.0,
-            color: '#553c9a', tags: ['風雨', '離愁'], sourceCardId, hitIds: new Set()
+            color: '#553c9a', tags: ['風雨', '離愁'], sourceCardId, hitIds: new Set(), trail: []
           });
         }
       }
@@ -1336,8 +1373,8 @@
         const wineBoost = 1 + (r.synergyBoosts['杯酒'] || 0) * 0.20;
         const dense = findDensestPoint(r, ox, oy, 280);
         const rad = 64 * areaMult;
-        spawnBeam(r, { type: 'nova', fx: 'wine_splash', x: dense.x, y: dense.y, radius: rad, color: '#dd6b20', life: 0.34 });
-        spawnParticles(r, dense.x, dense.y, '#dd6b20', 6, 110, 3.5, 0.3);
+        spawnBeam(r, { type: 'nova', fx: 'wine_splash', x: dense.x, y: dense.y, radius: rad, color: '#dd6b20', life: 0.38 });
+        spawnParticles(r, dense.x, dense.y, '#dd6b20', 8, 120, 3.8, 0.34, 'spark');
         damageEnemiesInCircle(r, dense.x, dense.y, rad, 42 * getAtkMult(r) * wineBoost, 150, ['杯酒'], card.id);
       }
     }
@@ -1368,7 +1405,8 @@
             chillAdd: (card.chill || 0) + (card.id === 'qian_shan' && slot.level >= 3 ? 1 : 0),
             dotAdd: card.dotDmg || 0,
             dotDur: card.dotDur || 3.0,
-            hitIds: new Set()
+            hitIds: new Set(),
+            trail: []
           });
         }
         break;
@@ -1388,7 +1426,8 @@
           color: card.color,
           tags: card.tags,
           sourceCardId: card.id,
-          hitIds: new Set()
+          hitIds: new Set(),
+          trail: []
         });
         break;
       }
@@ -1408,7 +1447,8 @@
           color: card.color,
           tags: card.tags,
           sourceCardId: card.id,
-          hitIds: new Set()
+          hitIds: new Set(),
+          trail: []
         });
         break;
       }
@@ -1417,8 +1457,8 @@
       case 'expanding_ring': {
         const rad = (card.radius || 76) * areaMult * (1 + (slot.level - 1) * 0.16);
         const kb = (card.knockback || 140) * (card.id === 'chui_jiao' && slot.level >= 3 ? 1.4 : 1);
-        spawnBeam(r, { type: 'nova', fx: card.fx, x: ox, y: oy, radius: rad, color: card.color, life: 0.34 });
-        spawnParticles(r, ox, oy, card.color, 6, 120, 3.2, 0.28);
+        spawnBeam(r, { type: 'nova', fx: card.fx, x: ox, y: oy, radius: rad, color: card.color, life: 0.38 });
+        spawnParticles(r, ox, oy, card.color, 8, 130, 3.5, 0.32, card.fx === 'ink_shock' ? 'spark' : 'dot');
         damageEnemiesInCircle(r, ox, oy, rad, baseDmg, kb, card.tags, card.id);
         break;
       }
@@ -1431,7 +1471,7 @@
             x: ox, y: oy,
             vx: Math.cos(ang) * 320 * windSpdMult,
             vy: Math.sin(ang) * 320 * windSpdMult,
-            radius: 6 * areaMult,
+            radius: 6.5 * areaMult,
             fx: card.fx,
             dmg: baseDmg,
             pierce: 1,
@@ -1440,7 +1480,8 @@
             color: card.color,
             tags: card.tags,
             sourceCardId: card.id,
-            hitIds: new Set()
+            hitIds: new Set(),
+            trail: []
           });
         }
         break;
@@ -1450,8 +1491,8 @@
         const rad = (slot.level >= 3 ? 85 : 58) * areaMult;
         const wx = ox + Math.cos(aimAngle) * 40;
         const wy = oy + Math.sin(aimAngle) * 40;
-        spawnBeam(r, { type: 'slash', fx: 'breeze_arc', x: wx, y: wy, radius: rad, angle: aimAngle, color: card.color, life: 0.28 });
-        spawnParticles(r, wx, wy, '#2f855a', 4, 95, 2.8, 0.24);
+        spawnBeam(r, { type: 'slash', fx: 'breeze_arc', x: ox, y: oy, radius: rad * 1.15, angle: aimAngle, color: card.color, life: 0.32 });
+        spawnParticles(r, wx, wy, '#2f855a', 6, 105, 3.2, 0.28, 'petal');
         damageEnemiesInCircle(r, wx, wy, rad, baseDmg, 180, card.tags, card.id);
         break;
       }
@@ -1480,7 +1521,8 @@
           isWave: true,
           tags: card.tags,
           sourceCardId: card.id,
-          hitIds: new Set()
+          hitIds: new Set(),
+          trail: []
         });
         if (!isClone && card.type === 'frost_cavalry') {
           r.zones.push({
@@ -1510,7 +1552,8 @@
             isWave: true,
             tags: card.tags,
             sourceCardId: card.id,
-            hitIds: new Set()
+            hitIds: new Set(),
+            trail: []
           });
         });
         break;
@@ -1527,6 +1570,7 @@
           y: card.type === 'moon_domain' ? oy : dense.y,
           radius: rad,
           life: dur,
+          maxLife: dur,
           dmg: baseDmg * 0.6,
           tickTimer: 0.45,
           tags: card.tags,
@@ -1539,8 +1583,8 @@
       case 'frost_pillar': {
         const dense = findDensestPoint(r, ox, oy, 280);
         const rad = (card.radius || 76) * areaMult * (1 + (slot.level - 1) * 0.18);
-        spawnBeam(r, { type: 'nova', fx: 'frost_burst', x: dense.x, y: dense.y, radius: rad, color: card.color, life: 0.38 });
-        spawnParticles(r, dense.x, dense.y, '#63b3ed', 7, 120, 3.5, 0.32);
+        spawnBeam(r, { type: 'nova', fx: 'frost_burst', x: dense.x, y: dense.y, radius: rad, color: card.color, life: 0.42 });
+        spawnParticles(r, dense.x, dense.y, '#63b3ed', 9, 130, 3.8, 0.35, 'diamond');
         r.enemies.forEach(e => {
           if (e.hp > 0 && Math.hypot(e.x - dense.x, e.y - dense.y) <= rad + e.radius) {
             const extra = e.chillStacks > 0 ? 1 : 0;
@@ -1554,8 +1598,8 @@
         const rad = (card.radius || 78) * areaMult * (1 + (slot.level - 1) * 0.18);
         const sx = ox + Math.cos(aimAngle) * (rad * 0.55);
         const sy = oy + Math.sin(aimAngle) * (rad * 0.55);
-        spawnBeam(r, { type: 'slash', fx: 'blade_arc', x: ox, y: oy, radius: rad * 1.15, angle: aimAngle, color: card.color, life: 0.26 });
-        spawnParticles(r, sx, sy, '#b33a2b', 5, 110, 3, 0.24);
+        spawnBeam(r, { type: 'slash', fx: 'blade_arc', x: ox, y: oy, radius: rad * 1.18, angle: aimAngle, color: card.color, life: 0.30 });
+        spawnParticles(r, sx, sy, '#b33a2b', 7, 125, 3.5, 0.28, 'spark');
         damageEnemiesInCircle(r, sx, sy, rad, baseDmg, 140, card.tags, card.id);
         break;
       }
@@ -1578,7 +1622,8 @@
             color: card.color,
             tags: card.tags,
             sourceCardId: card.id,
-            hitIds: new Set()
+            hitIds: new Set(),
+            trail: []
           });
         }
         break;
@@ -1591,8 +1636,8 @@
           const tx = dense.x + (Math.random() - 0.5) * 40;
           const ty = dense.y + (Math.random() - 0.5) * 40;
           const rad = (card.radius || 66) * areaMult * (1 + (slot.level - 1) * 0.18);
-          spawnBeam(r, { type: 'nova', fx: 'wine_splash', x: tx, y: ty, radius: rad, color: card.color, life: 0.34 });
-          spawnParticles(r, tx, ty, '#dd6b20', 6, 120, 3.5, 0.3);
+          spawnBeam(r, { type: 'nova', fx: 'wine_splash', x: tx, y: ty, radius: rad, color: card.color, life: 0.38 });
+          spawnParticles(r, tx, ty, '#dd6b20', 8, 130, 3.8, 0.34, 'spark');
           damageEnemiesInCircle(r, tx, ty, rad, baseDmg, 150, card.tags, card.id);
         }
         break;
@@ -1602,7 +1647,7 @@
         const dense = findDensestPoint(r, ox, oy, 280);
         const rad = (card.radius || 105) * areaMult * (1 + (slot.level - 1) * 0.16);
         const pullFactor = slot.level >= 3 ? 0.55 : 0.40;
-        spawnBeam(r, { type: 'nova', fx: 'silk_vortex', x: dense.x, y: dense.y, radius: rad, color: card.color, life: 0.4 });
+        spawnBeam(r, { type: 'nova', fx: 'silk_vortex', x: dense.x, y: dense.y, radius: rad, color: card.color, life: 0.44 });
         r.enemies.forEach(e => {
           if (e.hp > 0 && Math.hypot(e.x - dense.x, e.y - dense.y) <= rad) {
             if (!e.isBoss) {
@@ -1622,8 +1667,8 @@
           const target = (i === 0 && prio) ? prio : findNearestEnemy(r, ox, oy, 340);
           if (!target) break;
           const bossBonus = target.isBoss ? 1.30 : 1.0;
-          spawnBeam(r, { type: 'cross_slash', fx: 'cross_slash', x: target.x, y: target.y, radius: 44 * areaMult, angle: Math.random() * Math.PI, color: card.color, life: 0.28 });
-          spawnParticles(r, target.x, target.y, '#2b6cb0', 4, 110, 3, 0.25);
+          spawnBeam(r, { type: 'cross_slash', fx: 'cross_slash', x: target.x, y: target.y, radius: 46 * areaMult, angle: Math.random() * Math.PI, color: card.color, life: 0.32 });
+          spawnParticles(r, target.x, target.y, '#2b6cb0', 6, 120, 3.4, 0.28, 'spark');
           damageEnemy(r, target, baseDmg * bossBonus, card.tags, 70, ox, oy, card.id);
         }
         break;
@@ -1631,8 +1676,8 @@
 
       case 'west_wind': {
         const rad = (card.radius || 185) * areaMult * (1 + (slot.level - 1) * 0.16);
-        spawnBeam(r, { type: 'nova', fx: 'gale_ring', x: ox, y: oy, radius: rad, color: card.color, life: 0.42 });
-        spawnParticles(r, ox, oy, '#38b2ac', 8, 150, 3.2, 0.34);
+        spawnBeam(r, { type: 'nova', fx: 'gale_ring', x: ox, y: oy, radius: rad, color: card.color, life: 0.46 });
+        spawnParticles(r, ox, oy, '#38b2ac', 10, 160, 3.5, 0.36, 'diamond');
         r.enemies.forEach(e => {
           if (e.hp > 0 && Math.hypot(e.x - ox, e.y - oy) <= rad) {
             const hasDebuff = e.slowTimer > 0 || e.dotTimer > 0 || e.freezeTimer > 0;
@@ -1650,7 +1695,7 @@
       r.projectiles.push({
         x: ox, y: oy, vx: Math.cos(aimAngle) * 380, vy: Math.sin(aimAngle) * 380,
         radius: 7 * areaMult, fx: 'rain_needle', dmg: 22 * getAtkMult(r), pierce: 3, life: 1.3,
-        color: '#2b6cb0', tags: ['金戈', '風雨'], sourceCardId: card.id, hitIds: new Set()
+        color: '#2b6cb0', tags: ['金戈', '風雨'], sourceCardId: card.id, hitIds: new Set(), trail: []
       });
     }
 
@@ -1707,7 +1752,7 @@
         p.shieldTimer = 0;
         p.shieldReady = true;
         addFloatText(p.x, p.y - 28, '無敵盾就緒', '#319795');
-        spawnParticles(run, p.x, p.y, '#319795', 6, 80, 3, 0.3);
+        spawnParticles(run, p.x, p.y, '#319795', 8, 85, 3.4, 0.34, 'spark');
       }
     }
 
@@ -1732,11 +1777,10 @@
       p.x += stepX;
       p.y += stepY;
 
-      // 移動時輕量水墨腳步拖尾
       p.trailTimer -= dt;
       if (p.trailTimer <= 0) {
-        p.trailTimer = 0.09;
-        spawnParticles(run, p.x, p.y + 8, run.poet.color, 1, 22, 3.2, 0.24);
+        p.trailTimer = 0.085;
+        spawnParticles(run, p.x, p.y + 8, run.poet.color, 1, 22, 3.4, 0.25, 'dot');
       }
 
       if (run.poet.id === 'liuyong' && p.liuTriggers < 30) {
@@ -1750,7 +1794,7 @@
           run.projectiles.push({
             x: p.x, y: p.y, vx: Math.cos(ang) * 450, vy: Math.sin(ang) * 450,
             radius: 9, fx: 'crescent', dmg: 30 * getAtkMult(run), pierce: 3, life: 1.3,
-            color: '#c59b27', tags: ['明月', '孤舟'], sourceCardId: 'yang_liu', hitIds: new Set()
+            color: '#c59b27', tags: ['明月', '孤舟'], sourceCardId: 'yang_liu', hitIds: new Set(), trail: []
           });
         }
       }
@@ -1761,7 +1805,7 @@
           p.wineTrailTimer = 0.45;
           if (run.poet.id === 'sushi') p.sushiBuffTimer = 2.5;
           run.zones.push({
-            kind: 'wine_puddle', x: p.x, y: p.y, radius: 32, life: 3.0,
+            kind: 'wine_puddle', x: p.x, y: p.y, radius: 32, life: 3.0, maxLife: 3.0,
             dmg: 8 * getAtkMult(run), tickTimer: 0.5, tags: ['杯酒'], color: 'rgba(180, 83, 9, 0.22)'
           });
         }
@@ -1772,7 +1816,7 @@
         if (p.iceTrailTimer <= 0) {
           p.iceTrailTimer = 0.35;
           run.zones.push({
-            kind: 'ice_path', x: p.x, y: p.y, radius: 32, life: 2.8,
+            kind: 'ice_path', x: p.x, y: p.y, radius: 32, life: 2.8, maxLife: 2.8,
             dmg: 14 * getAtkMult(run), tickTimer: 0.45, tags: ['霜雪', '金戈'], color: 'rgba(99, 179, 237, 0.28)'
           });
         }
@@ -1840,7 +1884,7 @@
         const windBoost = 1 + (r.synergyBoosts['風雨'] || 0) * 0.20;
         r.synergyTimers.rainArrow = 2.2;
         r.enemies.filter(e => e.hp > 0).slice(0, 4).forEach(t => {
-          spawnBeam(r, { type: 'nova', fx: 'rain_needle', x: t.x, y: t.y, radius: 38, color: '#2b6cb0', life: 0.22 });
+          spawnBeam(r, { type: 'nova', fx: 'rain_needle', x: t.x, y: t.y, radius: 38, color: '#2b6cb0', life: 0.25 });
           damageEnemy(r, t, 30 * getAtkMult(r) * windBoost, ['風雨'], 80, p.x, p.y, null);
         });
       }
@@ -1858,7 +1902,7 @@
         r.synergyTimers.moonPillar = 3.2;
         const t = findNearestEnemy(r, p.x, p.y, 400);
         if (t) {
-          spawnBeam(r, { type: 'nova', fx: 'moon_pillar', x: t.x, y: t.y, radius: rad, color: '#c59b27', life: 0.36 });
+          spawnBeam(r, { type: 'nova', fx: 'moon_pillar', x: t.x, y: t.y, radius: rad, color: '#c59b27', life: 0.40 });
           r.enemies.forEach(e => {
             if (e.hp > 0 && Math.hypot(e.x - t.x, e.y - t.y) <= rad) {
               e.vulnTimer = Math.max(e.vulnTimer, 3.0);
@@ -1886,7 +1930,7 @@
         const seaBoost = 1 + (r.synergyBoosts['江海'] || 0) * 0.20;
         r.synergyTimers.seaTide = 4.8;
         const rad = 240 * areaMult;
-        spawnBeam(r, { type: 'nova', fx: 'tide_ring', x: p.x, y: p.y, radius: rad, color: '#2c7a7b', life: 0.42 });
+        spawnBeam(r, { type: 'nova', fx: 'tide_ring', x: p.x, y: p.y, radius: rad, color: '#2c7a7b', life: 0.45 });
         damageEnemiesInCircle(r, p.x, p.y, rad, 70 * getAtkMult(r) * seaBoost, 280, ['江海'], null);
       }
     }
@@ -1901,7 +1945,7 @@
         r.projectiles.push({
           x: p.x, y: p.y, vx: Math.cos(ang) * 460, vy: Math.sin(ang) * 460,
           radius: 26 * areaMult, fx: 'tiger_wave', dmg: 52 * getAtkMult(r) * goldBoost,
-          pierce: 99, life: 0.9, isWave: true, color: '#9b2c2c', tags: ['金戈'], sourceCardId: null, hitIds: new Set()
+          pierce: 99, life: 0.9, isWave: true, color: '#9b2c2c', tags: ['金戈'], sourceCardId: null, hitIds: new Set(), trail: []
         });
       }
     }
@@ -1913,7 +1957,7 @@
         r.synergyTimers.lonelySlash = 2.4;
         const prio = findPriorityTarget(r, p.x, p.y, 420);
         if (prio) {
-          spawnBeam(r, { type: 'cross_slash', fx: 'cross_slash', x: prio.x, y: prio.y, radius: 50 * areaMult, angle: Math.random() * Math.PI, color: '#2f855a', life: 0.26 });
+          spawnBeam(r, { type: 'cross_slash', fx: 'cross_slash', x: prio.x, y: prio.y, radius: 50 * areaMult, angle: Math.random() * Math.PI, color: '#2f855a', life: 0.30 });
           damageEnemy(r, prio, 78 * getAtkMult(r) * boatBoost, ['孤舟'], 100, p.x, p.y, null);
         }
       }
@@ -1971,6 +2015,12 @@
       proj.life -= dt;
       if (proj.life <= 0) { r.projectiles.splice(i, 1); continue; }
 
+      // 記錄短軌跡（用於渲染劍氣／月光／水流拖尾）
+      if (proj.trail) {
+        proj.trail.push({ x: proj.x, y: proj.y });
+        if (proj.trail.length > 6) proj.trail.shift();
+      }
+
       if (proj.isBoomerang) {
         proj.elapsed += dt;
         if (proj.elapsed > 0.5) {
@@ -1995,7 +2045,7 @@
           const mult = 1 + (proj.pierceCount || 0) * (proj.perPierceBonus || 0);
           proj.pierceCount = (proj.pierceCount || 0) + 1;
           if (proj.applyVuln) e.vulnTimer = Math.max(e.vulnTimer, 2.5);
-          spawnParticles(r, proj.x, proj.y, proj.color || '#2c7a7b', 2, 65, 2.5, 0.2);
+          spawnParticles(r, proj.x, proj.y, proj.color || '#2c7a7b', 3, 75, 2.8, 0.22, proj.fx === 'petal' ? 'petal' : 'spark');
           damageEnemy(r, e, proj.dmg * mult, proj.tags || [], proj.knockback || 50, proj.x, proj.y, proj.sourceCardId, proj.chillAdd || 0, proj.dotAdd || 0, proj.dotDur || 3.0);
           proj.pierce -= 1;
 
@@ -2256,7 +2306,7 @@
       const shSlot = r.slots.find(s => s.cardId === 'yi_suo');
       const shockRad = shSlot && shSlot.level >= 2 ? 150 : 125;
       spawnBeam(r, { type: 'nova', x: p.x, y: p.y, radius: shockRad, color: '#319795', life: 0.35 });
-      spawnParticles(r, p.x, p.y, '#319795', 10, 140, 3.5, 0.34);
+      spawnParticles(r, p.x, p.y, '#319795', 12, 145, 3.8, 0.36, 'spark');
       damageEnemiesInCircle(r, p.x, p.y, shockRad, 45 * getAtkMult(r), 260, ['風雨', '孤舟'], 'yi_suo');
       addFloatText(p.x, p.y - 28, '無敵盾抵擋', '#319795');
       triggerScreenShake(r, 0.2, 4);
@@ -2269,8 +2319,8 @@
     p.invulnTimer = 2.0;
     triggerScreenShake(r, 0.3, 7);
 
-    spawnBeam(r, { type: 'nova', x: p.x, y: p.y, radius: 150, color: '#b33a2b', life: 0.32 });
-    spawnParticles(r, p.x, p.y, '#b33a2b', 10, 150, 3.8, 0.35);
+    spawnBeam(r, { type: 'nova', x: p.x, y: p.y, radius: 150, color: '#b33a2b', life: 0.35 });
+    spawnParticles(r, p.x, p.y, '#b33a2b', 12, 155, 4.0, 0.36, 'spark');
     r.enemies.forEach(e => {
       if (!e.isBoss && Math.hypot(e.x - p.x, e.y - p.y) < 150) {
         const ang = Math.atan2(e.y - p.y, e.x - p.x);
@@ -2314,16 +2364,16 @@
     } else if (item.kind === 'magnet') {
       r.pickups.forEach(pk => { pk.magnetized = true; });
       addFloatText(p.x, p.y - 26, '百墨歸心', '#2b6cb0');
-      spawnParticles(r, p.x, p.y, '#2b6cb0', 8, 120, 3, 0.3);
+      spawnParticles(r, p.x, p.y, '#2b6cb0', 8, 120, 3.2, 0.3, 'spark');
     } else if (item.kind === 'mirror') {
       r.enemyProjectiles = [];
-      spawnBeam(r, { type: 'nova', x: p.x, y: p.y, radius: 240, color: '#c59b27', life: 0.4 });
+      spawnBeam(r, { type: 'nova', x: p.x, y: p.y, radius: 240, color: '#c59b27', life: 0.42 });
       damageEnemiesInCircle(r, p.x, p.y, 240, 35 * getAtkMult(r), 280, [], null);
       addFloatText(p.x, p.y - 26, '邪祟退散', '#c59b27');
     } else if (item.kind === 'ink_ingot') {
       p.hasteTimer = 6.0;
       addFloatText(p.x, p.y - 26, '文思昂揚', '#553c9a');
-      spawnParticles(r, p.x, p.y, '#553c9a', 8, 110, 3.2, 0.3);
+      spawnParticles(r, p.x, p.y, '#553c9a', 8, 110, 3.4, 0.3, 'spark');
     }
   }
 
@@ -2345,6 +2395,7 @@
       const pt = r.particles[i];
       pt.x += pt.vx * dt;
       pt.y += pt.vy * dt;
+      pt.rot += pt.vrot * dt;
       pt.vx *= Math.pow(0.08, dt);
       pt.vy *= Math.pow(0.08, dt);
       pt.life -= dt;
@@ -2358,7 +2409,7 @@
   }
 
   /* ============================================================================
-   * 八、 畫布渲染（詞人專屬造型 + 招式水墨視覺化 + 清爽特效）
+   * 八、 畫布渲染（六大詞人全套高辨識度水墨立繪＋書法筆觸技能特效）
    * ============================================================================ */
 
   function resizeCanvas() {
@@ -2370,135 +2421,371 @@
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  function drawPoetCharacter(ctx, r) {
-    const p = r.player;
-    const poet = r.poet;
-    const bob = Math.sin(p.walkPhase) * 1.6;
-    const dir = p.facingX >= 0 ? 1 : -1;
+  function drawPoetCharacter(ctx, r, customPoet = null, customX = null, customY = null, scale = 1.0) {
+    const p = r ? r.player : { x: 0, y: 0, radius: 17, facingX: 1, facingY: 0, walkPhase: 0, sushiBuffTimer: 0, yanBuffTimer: 0, yueBuffTimer: 0, hasteTimer: 0, xinCombo: 0 };
+    const poet = customPoet || r.poet;
+    const px = customX !== null ? customX : p.x;
+    const py = customY !== null ? customY : p.y;
+    const rad = 17;
+    const timeVal = r ? r.time : performance.now() * 0.001;
+    const bob = r ? Math.sin(p.walkPhase) * 1.7 : Math.sin(timeVal * 3) * 1.0;
+    const dir = (r ? p.facingX : 1) >= 0 ? 1 : -1;
+    const sway = Math.sin(timeVal * 4.5 + p.walkPhase * 0.6) * 2.5;
 
     ctx.save();
+    ctx.translate(px, py);
+    ctx.scale(scale, scale);
 
-    // 1. 專屬 Buff 光環（辛棄疾豪氣／岳飛精忠／晏殊春風／蘇軾曠達／文思昂揚）
-    const hasBuff = p.sushiBuffTimer > 0 || p.yanBuffTimer > 0 || p.yueBuffTimer > 0 || p.hasteTimer > 0 || (poet.id === 'xinqiji' && p.xinCombo >= 5);
-    if (hasBuff) {
-      const pulse = 1 + Math.sin(r.time * 8) * 0.08;
-      ctx.strokeStyle = p.yueBuffTimer > 0 ? 'rgba(179, 58, 43, 0.7)' : 'rgba(197, 155, 39, 0.75)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, (p.radius + 9) * pulse, r.time * 1.8, r.time * 1.8 + Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
+    // 1. 專屬狀態氣場光環
+    if (r) {
+      const hasBuff = p.sushiBuffTimer > 0 || p.yanBuffTimer > 0 || p.yueBuffTimer > 0 || p.hasteTimer > 0 || (poet.id === 'xinqiji' && p.xinCombo >= 5);
+      if (hasBuff) {
+        const pulse = 1 + Math.sin(timeVal * 8) * 0.08;
+        ctx.strokeStyle = p.yueBuffTimer > 0 ? 'rgba(179, 58, 43, 0.78)' : 'rgba(197, 155, 39, 0.82)';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.arc(0, 0, (rad + 11) * pulse, timeVal * 2.0, timeVal * 2.0 + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
     }
 
-    // 2. 腳底水墨淡影
-    ctx.fillStyle = 'rgba(28, 25, 23, 0.22)';
+    // 2. 腳底墨韻投影
+    ctx.fillStyle = 'rgba(28, 25, 23, 0.24)';
     ctx.beginPath();
-    ctx.ellipse(p.x, p.y + p.radius + 2, p.radius * 0.95, p.radius * 0.36, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, rad + 4, rad * 1.08, rad * 0.38, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 3. 飄動衣襬（隨移動微擺）
+    const cy = bob * 0.45;
+
+    // 3. 背部武器／披風／旗幟（先畫在身軀後方，強化剪影）
+    if (poet.id === 'xinqiji') {
+      // 辛棄疾：烈紅英雄披風 + 背負雙股吳鉤長劍
+      ctx.fillStyle = '#7f1d1d';
+      ctx.beginPath();
+      ctx.moveTo(-8, cy - 4);
+      ctx.lineTo(-18 - dir * 5, cy + rad + 5 + sway * 0.6);
+      ctx.lineTo(14 - dir * 4, cy + rad + 3 - sway * 0.4);
+      ctx.lineTo(8, cy - 4);
+      ctx.closePath();
+      ctx.fill();
+
+      // 吳鉤長劍（帶彎鉤劍尖）
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(-dir * 8, cy + 10);
+      ctx.lineTo(dir * 15, cy - rad - 9);
+      ctx.quadraticCurveTo(dir * 19, cy - rad - 13, dir * 13, cy - rad - 15);
+      ctx.stroke();
+      ctx.strokeStyle = '#ecc94b';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(dir * 8, cy - rad - 7);
+      ctx.lineTo(dir * 15, cy - rad - 1);
+      ctx.stroke();
+    } else if (poet.id === 'yuefei') {
+      // 岳飛：背插朱纓「帥」字護背旗 + 丈八瀝泉銀槍
+      ctx.strokeStyle = '#4a3525';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-dir * 6, cy + 4);
+      ctx.lineTo(-dir * 13, cy - rad - 14);
+      ctx.stroke();
+      ctx.fillStyle = '#b33a2b';
+      ctx.beginPath();
+      ctx.moveTo(-dir * 13, cy - rad - 14);
+      ctx.lineTo(-dir * 23 - sway * 0.4, cy - rad - 10);
+      ctx.lineTo(-dir * 13, cy - rad - 3);
+      ctx.closePath();
+      ctx.fill();
+
+      // 丈八瀝泉長槍
+      ctx.strokeStyle = '#5c4033';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(dir * 15, cy + 16);
+      ctx.lineTo(dir * 15, cy - rad - 12);
+      ctx.stroke();
+      // 紅纓
+      ctx.fillStyle = '#e53e3e';
+      ctx.beginPath();
+      ctx.arc(dir * 15, cy - rad - 11, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      // 銀槍頭
+      ctx.fillStyle = '#f7fafc';
+      ctx.strokeStyle = '#2d3748';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(dir * 15, cy - rad - 21);
+      ctx.lineTo(dir * 11.5, cy - rad - 11);
+      ctx.lineTo(dir * 18.5, cy - rad - 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (poet.id === 'liqingzhao') {
+      // 李清照：雙條飄逸披帛（流仙綾帶）
+      ctx.strokeStyle = 'rgba(214, 188, 250, 0.85)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(-11, cy);
+      ctx.quadraticCurveTo(-20, cy + 6 + sway, -15 - dir * 5, cy + rad + 5);
+      ctx.moveTo(11, cy);
+      ctx.quadraticCurveTo(20, cy + 6 - sway, 15 - dir * 5, cy + rad + 5);
+      ctx.stroke();
+    }
+
+    // 4. 寬袍大袖與下襬（依文人／武將區分剪影）
+    ctx.fillStyle = poet.color;
+    ctx.strokeStyle = '#1c1917';
+    ctx.lineWidth = 1.8;
+    if (poet.id === 'liqingzhao') {
+      // 李清照：修長流仙長裙擺
+      ctx.beginPath();
+      ctx.moveTo(-10, cy + 3);
+      ctx.lineTo(-16 - dir * 2, cy + rad + 4 + bob * 0.4);
+      ctx.lineTo(16 - dir * 2, cy + rad + 4 - bob * 0.4);
+      ctx.lineTo(10, cy + 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (poet.id === 'yuefei' || poet.id === 'xinqiji') {
+      // 武將：寬肩護甲輪廓
+      ctx.fillStyle = '#2d3748';
+      ctx.beginPath();
+      ctx.ellipse(-13, cy + 1, 5.5, 4, -0.3, 0, Math.PI * 2);
+      ctx.ellipse(13, cy + 1, 5.5, 4, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = poet.color;
+      ctx.beginPath();
+      ctx.moveTo(-12, cy + 4);
+      ctx.lineTo(-15, cy + rad + 2);
+      ctx.lineTo(15, cy + rad + 2);
+      ctx.lineTo(12, cy + 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      // 蘇軾／柳永／晏殊：文人廣袖長衫
+      ctx.beginPath();
+      ctx.moveTo(-11, cy + 2);
+      ctx.lineTo(-17 - dir * 2, cy + rad + 2 + bob * 0.4);
+      ctx.lineTo(17 - dir * 2, cy + rad + 2 - bob * 0.4);
+      ctx.lineTo(11, cy + 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 5. 詞人主身軀圓核
     ctx.fillStyle = poet.color;
     ctx.beginPath();
-    ctx.moveTo(p.x - 10, p.y + 4);
-    ctx.lineTo(p.x - 14 - dir * 3, p.y + p.radius + 1 + bob * 0.5);
-    ctx.lineTo(p.x + 14 - dir * 3, p.y + p.radius + 1 - bob * 0.5);
-    ctx.lineTo(p.x + 10, p.y + 4);
-    ctx.closePath();
+    ctx.arc(0, cy, rad, 0, Math.PI * 2);
     ctx.fill();
 
-    // 4. 詞人主身軀
-    ctx.fillStyle = poet.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y + bob * 0.4, p.radius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 墨色外描邊與宣紙內領環
     ctx.strokeStyle = '#1c1917';
     ctx.lineWidth = 2.4;
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(255, 250, 240, 0.45)';
-    ctx.lineWidth = 1.2;
+    // 交領滾邊環（每位詞人專屬滾邊色）
+    ctx.strokeStyle = poet.robeTrim || 'rgba(255, 250, 240, 0.55)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.arc(p.x, p.y + bob * 0.4, p.radius - 3, 0, Math.PI * 2);
+    ctx.arc(0, cy, rad - 3.2, 0, Math.PI * 2);
     ctx.stroke();
 
-    // 5. 六大詞人專屬頭飾／兵器剪影
-    const cy = p.y + bob * 0.4;
-    if (poet.prop === 'hat') {
-      // 蘇軾：東坡高巾帽
+    // 6. 六大詞人專屬頭冠／髮飾與隨身器物（正面最醒目特徵！）
+    if (poet.id === 'sushi') {
+      // 【蘇軾】高頂雙層折角「東坡巾」＋兩側垂帶＋腰間赤紅酒葫蘆
+      // 帽檐
       ctx.fillStyle = '#1c1917';
-      ctx.fillRect(p.x - 9, cy - p.radius - 5, 18, 6);
-      ctx.fillRect(p.x - 12, cy - p.radius - 1, 24, 2.5);
-    } else if (poet.prop === 'hairpin') {
-      // 李清照：金釵雲鬢
-      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(-13, cy - rad - 1, 26, 3.5);
+      // 雙層方形高帽身
+      ctx.fillStyle = '#292524';
+      ctx.fillRect(-10, cy - rad - 10, 20, 9.5);
+      ctx.strokeStyle = '#1c1917';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(-10, cy - rad - 10, 20, 9.5);
+      // 東坡巾中間標誌性折痕與金線
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
-      ctx.arc(p.x, cy - p.radius + 1, 6, Math.PI, 0);
+      ctx.moveTo(-10, cy - rad - 5);
+      ctx.lineTo(10, cy - rad - 5);
+      ctx.moveTo(0, cy - rad - 10);
+      ctx.lineTo(0, cy - rad - 1);
+      ctx.stroke();
+      // 兩側飄動巾帶
+      ctx.strokeStyle = '#1c1917';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-11, cy - rad + 1);
+      ctx.quadraticCurveTo(-15, cy - rad + 7, -14 - dir * 3, cy - rad + 12 + sway * 0.5);
+      ctx.moveTo(11, cy - rad + 1);
+      ctx.quadraticCurveTo(15, cy - rad + 7, 14 - dir * 3, cy - rad + 12 - sway * 0.5);
+      ctx.stroke();
+
+      // 腰懸赤紅酒葫蘆
+      const gx = -dir * 13;
+      const gy = cy + 6;
+      ctx.fillStyle = '#c53030';
+      ctx.strokeStyle = '#1c1917';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(gx, gy + 3, 4.2, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(gx, gy - 1.5, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (poet.id === 'liqingzhao') {
+      // 【李清照】凌雲高髻＋斜插金釵步搖（垂珍珠流蘇）＋手持狼毫毛筆
+      ctx.fillStyle = '#1c1917';
+      ctx.beginPath();
+      ctx.arc(0, cy - rad - 2, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      // 兩側鬢髮
+      ctx.beginPath();
+      ctx.arc(-8, cy - rad + 2, 4.5, 0, Math.PI * 2);
+      ctx.arc(8, cy - rad + 2, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 斜插金釵步搖
       ctx.strokeStyle = '#ecc94b';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.moveTo(p.x - 11, cy - p.radius - 1);
-      ctx.lineTo(p.x + 11, cy - p.radius - 4);
+      ctx.moveTo(-13, cy - rad - 1);
+      ctx.lineTo(14, cy - rad - 7);
       ctx.stroke();
-    } else if (poet.prop === 'sword') {
-      // 辛棄疾：背負吳鉤長劍
-      ctx.strokeStyle = '#cbd5e0';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(p.x - dir * 6, cy + 8);
-      ctx.lineTo(p.x + dir * 13, cy - p.radius - 7);
-      ctx.stroke();
-      ctx.strokeStyle = '#c59b27';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(p.x + dir * 7, cy - p.radius - 5);
-      ctx.lineTo(p.x + dir * 13, cy - p.radius + 1);
-      ctx.stroke();
-    } else if (poet.prop === 'fan') {
-      // 柳永：雅士摺扇
+      // 釵頭明珠與垂墜流蘇
       ctx.fillStyle = '#fefcbf';
       ctx.beginPath();
-      ctx.moveTo(p.x + dir * 11, cy + 4);
-      ctx.arc(p.x + dir * 11, cy + 4, 9, -0.9, 0.3);
+      ctx.arc(14, cy - rad - 7, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ecc94b';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(14, cy - rad - 5);
+      ctx.lineTo(14 + sway * 0.4, cy - rad + 3);
+      ctx.stroke();
+
+      // 手執狼毫毛筆
+      ctx.strokeStyle = '#744210';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(dir * 12, cy + 8);
+      ctx.lineTo(dir * 17, cy - 6);
+      ctx.stroke();
+      ctx.fillStyle = '#1c1917';
+      ctx.beginPath();
+      ctx.moveTo(dir * 17, cy - 6);
+      ctx.lineTo(dir * 19, cy - 11);
+      ctx.lineTo(dir * 15, cy - 10);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = '#744210';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    } else if (poet.prop === 'jade') {
-      // 晏殊：相國玉冠
+    } else if (poet.id === 'xinqiji') {
+      // 【辛棄疾】烈紅英雄額帶束髮＋飄飛紅纓
       ctx.fillStyle = '#1c1917';
-      ctx.fillRect(p.x - 8, cy - p.radius - 3, 16, 4);
-      ctx.fillStyle = '#68d391';
       ctx.beginPath();
-      ctx.arc(p.x, cy - p.radius - 1, 2.5, 0, Math.PI * 2);
+      ctx.arc(0, cy - rad - 2, 6, 0, Math.PI * 2);
       ctx.fill();
-    } else if (poet.prop === 'spear') {
-      // 岳飛：瀝泉長槍尖芒
-      ctx.strokeStyle = '#742a2a';
-      ctx.lineWidth = 2.2;
+      // 烈紅抹額
+      ctx.fillStyle = '#e53e3e';
+      ctx.fillRect(-rad + 1, cy - rad + 2, (rad - 1) * 2, 4);
+      // 額前金扣
+      ctx.fillStyle = '#ecc94b';
+      ctx.fillRect(-3, cy - rad + 1.5, 6, 5);
+      // 腦後飄飛紅帶
+      ctx.strokeStyle = '#e53e3e';
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(p.x + dir * 13, cy + 12);
-      ctx.lineTo(p.x + dir * 13, cy - p.radius - 9);
+      ctx.moveTo(-dir * 14, cy - rad + 4);
+      ctx.quadraticCurveTo(-dir * 22, cy - rad + 1 + sway, -dir * 26, cy - rad + 8 - sway);
       ctx.stroke();
-      ctx.fillStyle = '#e2e8f0';
+    } else if (poet.id === 'liuyong') {
+      // 【柳永】瀟灑折角儒巾＋手持開合灑金白摺扇
+      ctx.fillStyle = '#1c1917';
       ctx.beginPath();
-      ctx.moveTo(p.x + dir * 13, cy - p.radius - 15);
-      ctx.lineTo(p.x + dir * 10, cy - p.radius - 8);
-      ctx.lineTo(p.x + dir * 16, cy - p.radius - 8);
+      ctx.moveTo(-11, cy - rad + 1);
+      ctx.lineTo(-9, cy - rad - 7);
+      ctx.lineTo(9, cy - rad - 7);
+      ctx.lineTo(11, cy - rad + 1);
+      ctx.closePath();
+      ctx.fill();
+      // 巾前白玉扣
+      ctx.fillStyle = '#f7fafc';
+      ctx.beginPath();
+      ctx.arc(0, cy - rad - 3, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 手持展開的灑金摺扇
+      ctx.save();
+      ctx.translate(dir * 13, cy + 3);
+      ctx.rotate(dir * 0.25 + sway * 0.03);
+      ctx.fillStyle = '#fefcbf';
+      ctx.strokeStyle = '#975a16';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 12, -Math.PI * 0.75, -Math.PI * 0.15);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    } else if (poet.id === 'yanshu') {
+      // 【晏殊】太平宰相雙翅烏紗冠＋腰佩翡翠玉環
+      // 冠身
+      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(-10, cy - rad - 7, 20, 8);
+      // 兩側水平長翅（展腳幞頭）
+      ctx.fillRect(-22, cy - rad - 3, 44, 3);
+      // 冠前金飾
+      ctx.fillStyle = '#ecc94b';
+      ctx.fillRect(-2.5, cy - rad - 6, 5, 6);
+
+      // 腰佩翠玉環
+      ctx.strokeStyle = '#48bb78';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(-dir * 12, cy + 5, 4, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (poet.id === 'yuefei') {
+      // 【岳飛】銀亮鳳翅兜鍪戰盔＋頂端高聳朱纓
+      ctx.fillStyle = '#cbd5e0';
+      ctx.strokeStyle = '#1c1917';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, cy - rad + 2, 12, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // 兩側鳳翅護耳
+      ctx.fillStyle = '#a0aec0';
+      ctx.fillRect(-14, cy - rad + 1, 3.5, 7);
+      ctx.fillRect(10.5, cy - rad + 1, 3.5, 7);
+      // 盔頂紅纓
+      ctx.fillStyle = '#e53e3e';
+      ctx.beginPath();
+      ctx.moveTo(0, cy - rad - 10);
+      ctx.lineTo(-4, cy - rad - 16);
+      ctx.lineTo(4, cy - rad - 16);
       ctx.closePath();
       ctx.fill();
     }
 
-    // 6. 詞人姓氏
-    ctx.fillStyle = '#fffaf0';
-    ctx.font = '900 13px "Noto Serif TC", serif';
+    // 7. 胸口詞人姓氏印記（帶深色描邊，任何背景都清晰可辨）
+    ctx.font = '900 13.5px "Noto Serif TC", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(poet.name[0], p.x, cy + 0.5);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(20, 16, 14, 0.85)';
+    ctx.strokeText(poet.name[0], 0, cy + 1);
+    ctx.fillStyle = '#fffaf0';
+    ctx.fillText(poet.name[0], 0, cy + 1);
 
     ctx.restore();
   }
@@ -2523,7 +2810,7 @@
     const camY = h / 2 - run.player.y + shakeY;
     ctx.translate(camX, camY);
 
-    // 宣紙淡墨方格與交點星標
+    // 宣紙淡墨方格
     const gridSize = 120;
     const startX = Math.floor((run.player.x - w / 2) / gridSize) * gridSize;
     const endX = run.player.x + w / 2 + gridSize;
@@ -2545,7 +2832,7 @@
       ctx.fill();
     });
 
-    // 領域與陷阱繪製（升級月輪與霜愁法陣細節）
+    // 領域與陣法繪製（升級月華八卦陣、幽紫霜愁陣、醉墨酒霧）
     run.zones.forEach(z => {
       if (z.kind === 'enemy_meteor') {
         const prog = 1 - (z.life / z.maxLife);
@@ -2564,31 +2851,54 @@
         ctx.arc(z.x, z.y, z.radius, 0, Math.PI * 2);
         ctx.fill();
       } else if (z.kind === 'moon_domain') {
-        // 千里共嬋娟：金色月華輪盤
+        // 千里共嬋娟：雙層旋轉月華法陣＋四向月牙印
         ctx.save();
         ctx.fillStyle = 'rgba(214, 158, 46, 0.12)';
         ctx.beginPath();
         ctx.arc(z.x, z.y, z.radius, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(197, 155, 39, 0.72)';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([10, 6]);
+
+        ctx.strokeStyle = 'rgba(197, 155, 39, 0.78)';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([12, 6]);
         ctx.beginPath();
-        ctx.arc(z.x, z.y, z.radius, run.time * 0.8, run.time * 0.8 + Math.PI * 2);
+        ctx.arc(z.x, z.y, z.radius, run.time * 0.9, run.time * 0.9 + Math.PI * 2);
+        ctx.stroke();
+
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.arc(z.x, z.y, z.radius * 0.68, -run.time * 1.2, -run.time * 1.2 + Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       } else if (z.kind === 'zone') {
-        // 冷冷清清：幽紫霜愁法陣
+        // 冷冷清清：幽紫霜愁陣＋六芒星內紋
         ctx.save();
         ctx.fillStyle = 'rgba(85, 60, 154, 0.18)';
         ctx.beginPath();
         ctx.arc(z.x, z.y, z.radius, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(107, 70, 193, 0.6)';
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([4, 5]);
+
+        ctx.strokeStyle = 'rgba(107, 70, 193, 0.72)';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 5]);
         ctx.beginPath();
-        ctx.arc(z.x, z.y, z.radius * 0.88, -run.time, -run.time + Math.PI * 2);
+        ctx.arc(z.x, z.y, z.radius * 0.92, -run.time, -run.time + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 內層旋轉三角陣紋
+        ctx.strokeStyle = 'rgba(128, 90, 213, 0.42)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const a = run.time * 0.7 + (Math.PI * 2 / 3) * k;
+          const vx = z.x + Math.cos(a) * z.radius * 0.65;
+          const vy = z.y + Math.sin(a) * z.radius * 0.65;
+          if (k === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
         ctx.stroke();
         ctx.restore();
       } else {
@@ -2628,11 +2938,21 @@
     const p = run.player;
     const areaMult = getAreaMult(run);
 
-    // 楊柳岸曉風殘月：彎月旋轉刃（取代單純圓點）
+    // 楊柳岸曉風殘月：金色彎月旋轉刃＋星輝尾跡
     const orbitSlot = run.slots.find(s => s.cardId === 'yang_liu');
     if (orbitSlot) {
       const orbCount = orbitSlot.level;
       const orbRad = 68 * areaMult;
+      // 淡淡的軌道圓環
+      ctx.save();
+      ctx.strokeStyle = 'rgba(197, 155, 39, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, orbRad, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
       for (let k = 0; k < orbCount; k++) {
         const ang = p.orbitAngle + (Math.PI * 2 / orbCount) * k;
         const ox = p.x + Math.cos(ang) * orbRad;
@@ -2640,12 +2960,12 @@
         ctx.save();
         ctx.translate(ox, oy);
         ctx.rotate(ang + Math.PI / 2);
-        ctx.fillStyle = '#d69e2e';
+        ctx.fillStyle = '#ecc94b';
         ctx.strokeStyle = '#744210';
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.arc(0, 0, 11, -Math.PI * 0.65, Math.PI * 0.65, false);
-        ctx.arc(-4, 0, 9, Math.PI * 0.55, -Math.PI * 0.55, true);
+        ctx.arc(0, 0, 12, -Math.PI * 0.65, Math.PI * 0.65, false);
+        ctx.arc(-4.5, 0, 9.5, Math.PI * 0.55, -Math.PI * 0.55, true);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
@@ -2656,18 +2976,18 @@
     // 雙意象「誰共我，醉明月」水墨分身
     if (run.activeDuals.some(d => d.id === 'moon_wine')) {
       for (const side of [-1, 1]) {
-        const sx = p.x + side * 32;
+        const sx = p.x + side * 34;
         const sy = p.y - 10 + Math.sin(run.time * 4 + side) * 4;
         ctx.save();
-        ctx.fillStyle = 'rgba(28, 25, 23, 0.58)';
+        ctx.fillStyle = 'rgba(28, 25, 23, 0.62)';
         ctx.beginPath();
-        ctx.arc(sx, sy, 10, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 10.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#c59b27';
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.fillStyle = '#fefcbf';
-        ctx.font = 'bold 9px "Noto Serif TC", serif';
+        ctx.font = 'bold 9.5px "Noto Serif TC", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('影', sx, sy);
@@ -2687,18 +3007,18 @@
       ctx.strokeStyle = 'rgba(49, 151, 149, 0.88)';
       ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius + 7, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.radius + 8, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(129, 230, 217, 0.65)';
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = 'rgba(129, 230, 217, 0.7)';
+      ctx.lineWidth = 1.5;
       ctx.setLineDash([6, 6]);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius + 10, run.time * 1.5, run.time * 1.5 + Math.PI * 2);
+      ctx.arc(p.x, p.y, p.radius + 11.5, run.time * 1.5, run.time * 1.5 + Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
-    // 敵人繪製（保留之前強化的水墨官帽與器物）
+    // 敵人繪製
     run.enemies.forEach(e => {
       const r = e.radius;
       const facingRight = (run.player.x - e.x) >= 0;
@@ -2855,81 +3175,134 @@
       ctx.restore();
     });
 
-    // 投射物與浪潮視覺化（依招式 fx 繪製不同筆觸與形狀）
+    // 投射物與浪潮視覺化（帶書法流光拖尾與多層意象筆觸）
     run.projectiles.forEach(proj => {
       const ang = Math.atan2(proj.vy, proj.vx);
+
+      // 繪製拖尾殘影
+      if (proj.trail && proj.trail.length > 1) {
+        ctx.save();
+        for (let t = 0; t < proj.trail.length - 1; t++) {
+          const ratio = (t + 1) / proj.trail.length;
+          ctx.strokeStyle = proj.color || '#2c7a7b';
+          ctx.globalAlpha = ratio * 0.36;
+          ctx.lineWidth = Math.max(1.5, proj.radius * (proj.isWave ? 0.55 : 0.85) * ratio);
+          ctx.beginPath();
+          ctx.moveTo(proj.trail[t].x, proj.trail[t].y);
+          ctx.lineTo(proj.trail[t + 1].x, proj.trail[t + 1].y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       ctx.save();
       ctx.translate(proj.x, proj.y);
 
       if (proj.fx === 'crescent') {
-        // 缺月掛疏桐：金色月牙波
+        // 缺月掛疏桐：雙層金色月牙波
         ctx.rotate(ang);
         ctx.fillStyle = proj.color || '#c59b27';
         ctx.beginPath();
-        ctx.arc(0, 0, proj.radius * 1.45, -Math.PI * 0.58, Math.PI * 0.58, false);
-        ctx.arc(-4, 0, proj.radius * 1.15, Math.PI * 0.48, -Math.PI * 0.48, true);
+        ctx.arc(0, 0, proj.radius * 1.55, -Math.PI * 0.60, Math.PI * 0.60, false);
+        ctx.arc(-4.5, 0, proj.radius * 1.15, Math.PI * 0.48, -Math.PI * 0.48, true);
         ctx.closePath();
         ctx.fill();
+        ctx.strokeStyle = '#fffaf0';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
       } else if (proj.fx === 'ice_shard' || proj.fx === 'water_lance' || proj.fx === 'rain_needle') {
-        // 寒枝冰針 / 千里煙波 / 細雨墨彈：銳利菱形水墨飛針
+        // 寒枝冰針 / 千里煙波 / 細雨墨彈：銳利菱形水墨飛針＋白芯高光
         ctx.rotate(ang);
         ctx.fillStyle = proj.color || '#3182ce';
         ctx.beginPath();
-        ctx.moveTo(proj.radius * 1.9, 0);
-        ctx.lineTo(0, proj.radius * 0.65);
-        ctx.lineTo(-proj.radius * 1.5, 0);
-        ctx.lineTo(0, -proj.radius * 0.65);
+        ctx.moveTo(proj.radius * 2.1, 0);
+        ctx.lineTo(0, proj.radius * 0.72);
+        ctx.lineTo(-proj.radius * 1.6, 0);
+        ctx.lineTo(0, -proj.radius * 0.72);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fffaf0';
+        ctx.beginPath();
+        ctx.moveTo(proj.radius * 1.3, 0);
+        ctx.lineTo(0, proj.radius * 0.28);
+        ctx.lineTo(-proj.radius * 0.9, 0);
+        ctx.lineTo(0, -proj.radius * 0.28);
         ctx.closePath();
         ctx.fill();
       } else if (proj.fx === 'petal') {
-        // 無可奈何花落去：落紅花瓣
+        // 無可奈何花落去：落紅雙瓣花影
         ctx.rotate(ang + run.time * 6);
         ctx.fillStyle = proj.color || '#b83280';
         ctx.beginPath();
-        ctx.ellipse(0, 0, proj.radius * 1.4, proj.radius * 0.75, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, proj.radius * 1.5, proj.radius * 0.78, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fed7e2';
+        ctx.beginPath();
+        ctx.ellipse(2, 0, proj.radius * 0.65, proj.radius * 0.35, 0, 0, Math.PI * 2);
         ctx.fill();
       } else if (proj.fx === 'swallow') {
-        // 似曾相識燕歸來：雙翼燕形飛刃
-        ctx.rotate(run.time * 14);
+        // 似曾相識燕歸來：雙翼剪尾燕形迴旋刃
+        ctx.rotate(run.time * 15);
         ctx.fillStyle = proj.color || '#319795';
+        ctx.strokeStyle = '#fffaf0';
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.moveTo(proj.radius * 1.5, 0);
-        ctx.lineTo(-proj.radius * 1.1, proj.radius * 1.2);
-        ctx.lineTo(-proj.radius * 0.4, 0);
-        ctx.lineTo(-proj.radius * 1.1, -proj.radius * 1.2);
+        ctx.moveTo(proj.radius * 1.6, 0);
+        ctx.lineTo(-proj.radius * 1.2, proj.radius * 1.3);
+        ctx.lineTo(-proj.radius * 0.45, 0);
+        ctx.lineTo(-proj.radius * 1.2, -proj.radius * 1.3);
         ctx.closePath();
         ctx.fill();
-      } else if (proj.fx === 'wave_crest' || proj.fx === 'ice_crest' || proj.fx === 'tiger_wave' || proj.fx === 'frost_wave' || proj.isWave) {
-        // 江海寄餘生 / 凍雲 / 如虎 / 易水：弧形月牙浪頭與水墨波紋
+        ctx.stroke();
+      } else if (proj.fx === 'tiger_wave') {
+        // 氣吞萬里如虎：赤金猛虎三道虎爪衝擊波
+        ctx.rotate(ang);
+        ctx.strokeStyle = '#9b2c2c';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(0, 0, proj.radius * 0.95, -Math.PI * 0.55, Math.PI * 0.55);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ecc94b';
+        ctx.lineWidth = 2.6;
+        for (const offset of [-0.32, 0, 0.32]) {
+          ctx.beginPath();
+          ctx.moveTo(proj.radius * 0.3, Math.sin(offset) * proj.radius * 0.8);
+          ctx.lineTo(proj.radius * 1.25, Math.sin(offset) * proj.radius * 0.95);
+          ctx.stroke();
+        }
+      } else if (proj.fx === 'wave_crest' || proj.fx === 'ice_crest' || proj.fx === 'frost_wave' || proj.isWave) {
+        // 江海寄餘生 / 凍雲 / 易水：雙層水墨浪濤＋浪花捲沫
         ctx.rotate(ang);
         ctx.fillStyle = proj.color || '#2c7a7b';
-        ctx.globalAlpha = 0.32;
+        ctx.globalAlpha = 0.28;
         ctx.beginPath();
-        ctx.arc(0, 0, proj.radius, -Math.PI * 0.55, Math.PI * 0.55);
+        ctx.arc(0, 0, proj.radius, -Math.PI * 0.58, Math.PI * 0.58);
         ctx.fill();
 
-        ctx.globalAlpha = 0.92;
+        ctx.globalAlpha = 0.94;
         ctx.strokeStyle = proj.color || '#2c7a7b';
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 4.5;
         ctx.beginPath();
-        ctx.arc(0, 0, proj.radius * 0.92, -Math.PI * 0.52, Math.PI * 0.52);
+        ctx.arc(0, 0, proj.radius * 0.94, -Math.PI * 0.54, Math.PI * 0.54);
         ctx.stroke();
 
         ctx.strokeStyle = '#fffaf0';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.arc(-4, 0, proj.radius * 0.72, -Math.PI * 0.42, Math.PI * 0.42);
+        ctx.arc(-5, 0, proj.radius * 0.72, -Math.PI * 0.44, Math.PI * 0.44);
         ctx.stroke();
       } else if (proj.fx === 'ripple_orb') {
-        // 對瀟瀟暮雨灑江天：雙層水紋波
+        // 對瀟瀟暮雨灑江天：同心雙環水紋波
         ctx.fillStyle = proj.color || '#2b6cb0';
         ctx.beginPath();
-        ctx.arc(0, 0, proj.radius * 0.7, 0, Math.PI * 2);
+        ctx.arc(0, 0, proj.radius * 0.72, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = proj.color || '#2b6cb0';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.arc(0, 0, proj.radius * 1.25, 0, Math.PI * 2);
+        ctx.arc(0, 0, proj.radius * 1.35, 0, Math.PI * 2);
         ctx.stroke();
       } else {
         ctx.fillStyle = proj.color || '#2c7a7b';
@@ -2952,15 +3325,14 @@
       ctx.stroke();
     });
 
-    // 招式瞬發特效（刀光弧斬、十字孤影斬、雙圈震波）
+    // 招式瞬發特效（水墨扇形刀氣、十字孤影斬、雙圈漣漪震波）
     run.beams.forEach(b => {
       const alpha = Math.max(0, b.life / b.maxLife);
       ctx.save();
 
       if (b.type === 'slash' || b.fx === 'blade_arc' || b.fx === 'breeze_arc') {
-        // 把吳鉤看了 / 竹杖芒鞋：水墨扇形弧斬刀光
         const ang = b.angle || 0;
-        const spread = b.fx === 'breeze_arc' ? 0.75 : 1.05;
+        const spread = b.fx === 'breeze_arc' ? 0.78 : 1.08;
         ctx.globalAlpha = alpha * 0.28;
         ctx.fillStyle = b.color;
         ctx.beginPath();
@@ -2969,40 +3341,54 @@
         ctx.closePath();
         ctx.fill();
 
-        ctx.globalAlpha = alpha * 0.92;
+        ctx.globalAlpha = alpha * 0.94;
         ctx.strokeStyle = b.color;
-        ctx.lineWidth = 4.5 * alpha + 1.5;
+        ctx.lineWidth = 5 * alpha + 1.5;
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.radius * 0.96, ang - spread, ang + spread);
         ctx.stroke();
+
+        // 刀鋒銀白高光弧線
+        ctx.strokeStyle = '#fffaf0';
+        ctx.lineWidth = 1.8 * alpha;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.radius * 0.86, ang - spread * 0.85, ang + spread * 0.85);
+        ctx.stroke();
       } else if (b.type === 'cross_slash' || b.fx === 'cross_slash') {
-        // 今宵酒醒何處：凌厲十字孤影劍痕
         const ang = b.angle || 0;
         ctx.translate(b.x, b.y);
         ctx.rotate(ang);
-        ctx.globalAlpha = alpha * 0.9;
+        ctx.globalAlpha = alpha * 0.95;
         ctx.strokeStyle = b.color;
-        ctx.lineWidth = 3.5;
+        ctx.lineWidth = 4 * alpha + 1.5;
         ctx.beginPath();
-        ctx.moveTo(-b.radius, 0);
-        ctx.lineTo(b.radius, 0);
-        ctx.moveTo(0, -b.radius * 0.85);
-        ctx.lineTo(0, b.radius * 0.85);
+        ctx.moveTo(-b.radius * 1.1, 0);
+        ctx.lineTo(b.radius * 1.1, 0);
+        ctx.moveTo(0, -b.radius * 0.95);
+        ctx.lineTo(0, b.radius * 0.95);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#fffaf0';
+        ctx.lineWidth = 1.5 * alpha;
+        ctx.beginPath();
+        ctx.moveTo(-b.radius * 0.85, 0);
+        ctx.lineTo(b.radius * 0.85, 0);
+        ctx.moveTo(0, -b.radius * 0.7);
+        ctx.lineTo(0, b.radius * 0.7);
         ctx.stroke();
       } else {
-        // 震波 / 月柱 / 酒花：雙層水墨擴散環
-        const curR = b.radius * (1.06 - alpha * 0.22);
-        ctx.globalAlpha = alpha * 0.72;
+        const curR = b.radius * (1.08 - alpha * 0.24);
+        ctx.globalAlpha = alpha * 0.78;
         ctx.strokeStyle = b.color;
         ctx.fillStyle = b.color;
-        ctx.lineWidth = 2.8;
+        ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(b.x, b.y, curR, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.arc(b.x, b.y, curR * 0.72, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, curR * 0.68, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.globalAlpha = alpha * 0.14;
@@ -3011,19 +3397,49 @@
       ctx.restore();
     });
 
-    // 輕量水墨粒子渲染
+    // 多形態水墨粒子渲染（圓點 / 落花花瓣 / 菱形冰晶 / 星芒飛白）
     run.particles.forEach(pt => {
       const alpha = Math.max(0, pt.life / pt.maxLife);
+      const sz = Math.max(0.8, pt.size * (0.4 + alpha * 0.6));
       ctx.save();
-      ctx.globalAlpha = alpha * 0.85;
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.rot || 0);
+      ctx.globalAlpha = alpha * 0.88;
       ctx.fillStyle = pt.color;
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, pt.size * alpha, 0, Math.PI * 2);
-      ctx.fill();
+
+      if (pt.shape === 'petal') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, sz * 1.5, sz * 0.75, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (pt.shape === 'diamond') {
+        ctx.beginPath();
+        ctx.moveTo(0, -sz * 1.4);
+        ctx.lineTo(sz, 0);
+        ctx.lineTo(0, sz * 1.4);
+        ctx.lineTo(-sz, 0);
+        ctx.closePath();
+        ctx.fill();
+      } else if (pt.shape === 'spark') {
+        ctx.beginPath();
+        ctx.moveTo(0, -sz * 1.6);
+        ctx.lineTo(sz * 0.45, -sz * 0.45);
+        ctx.lineTo(sz * 1.6, 0);
+        ctx.lineTo(sz * 0.45, sz * 0.45);
+        ctx.lineTo(0, sz * 1.6);
+        ctx.lineTo(-sz * 0.45, sz * 0.45);
+        ctx.lineTo(-sz * 1.6, 0);
+        ctx.lineTo(-sz * 0.45, -sz * 0.45);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, sz, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     });
 
-    // 浮動文字（帶宣紙白描邊，任何背景都清晰）
+    // 浮動文字（帶宣紙白描邊）
     run.floatTexts.forEach(ft => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, ft.life);
@@ -3069,7 +3485,7 @@
   }
 
   /* ============================================================================
-   * 九、 升級版 HUD（含詞箋冷卻條、詞人狀態標記、亮點結算）
+   * 九、 HUD 更新與選角立繪預覽
    * ============================================================================ */
 
   function pushCenterBanner(text, kind = 'wave') {
@@ -3120,7 +3536,6 @@
       shieldBadge.classList.remove('flex');
     }
 
-    // 詞人專屬狀態小徽章（辛棄疾豪氣層數／岳飛精忠增傷等）
     const buffEl = document.getElementById('poetBuffBadge');
     let buffText = '';
     if (run.poet.id === 'xinqiji' && p.xinCombo > 0) buffText = `豪氣 ${p.xinCombo}`;
@@ -3165,7 +3580,6 @@
       bossContainer.classList.add('hidden');
     }
 
-    // 底部 6 格詞箋圖示（含底部極細冷卻進度條）
     const slotsEl = document.getElementById('slotsContainer');
     let slotsHtml = '';
     for (let i = 0; i < 6; i++) {
@@ -3331,7 +3745,7 @@
   }
 
   /* ============================================================================
-   * 十、 介面事件與虛擬搖桿
+   * 十、 介面事件與虛擬搖桿（選角卡片內嵌即時詞人立繪預覽畫布！）
    * ============================================================================ */
 
   function renderPoetSelection() {
@@ -3350,17 +3764,21 @@
       card.innerHTML = `
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-md text-xs font-black text-amber-50 flex items-center justify-center shadow-sm" style="background:${poet.color}">${poet.name[0]}</span>
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-xl bg-[#f4ecdc] border border-stone-400/70 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+                <canvas class="poet-preview-canvas" data-poet-id="${poet.id}" width="96" height="96" style="width:48px;height:48px;"></canvas>
+              </div>
               <div>
-                <span class="text-base font-black text-stone-900">${poet.name}</span>
-                <span class="text-[10px] text-stone-500 ml-1">號${poet.title}</span>
+                <div class="flex items-center gap-1">
+                  <span class="text-base font-black text-stone-900">${poet.name}</span>
+                  <span class="text-[10px] text-stone-500">號${poet.title}</span>
+                </div>
+                <div class="text-[10px] text-stone-600 leading-tight mt-0.5">${poet.appearanceDesc}</div>
               </div>
             </div>
-            <div class="flex gap-1">${initBadges}</div>
+            <div class="flex flex-col gap-0.5 items-end shrink-0">${initBadges}</div>
           </div>
           <div class="text-xs font-bold text-[#b33a2b]">本命：「${sig.name}」</div>
-          <div class="text-[10px] text-stone-500 mb-1">${sig.src}</div>
           <p class="text-[11px] text-stone-700 leading-snug mb-1.5">${sig.desc}</p>
         </div>
         <div class="pt-1.5 border-t border-stone-300 text-[10px] text-stone-800">
@@ -3372,6 +3790,14 @@
         renderPoetSelection();
       });
       grid.appendChild(card);
+
+      // 繪製詞人專屬立繪預覽
+      const pCanvas = card.querySelector('.poet-preview-canvas');
+      if (pCanvas) {
+        const pCtx = pCanvas.getContext('2d');
+        pCtx.setTransform(2, 0, 0, 2, 0, 0);
+        drawPoetCharacter(pCtx, null, poet, 24, 29, 0.86);
+      }
     });
   }
 
