@@ -136,16 +136,20 @@
         </div>
 
         <!-- 中：波數與倒數 -->
-        <div class="bg-[#231d18]/92 text-[#f3ead8] border border-[#c59b27] rounded-xl px-3 py-1 text-center shadow">
-          <span id="waveTitleText" class="text-xs sm:text-sm font-black text-amber-300">第 1 波</span>
-          <span class="mx-1 text-stone-500">|</span>
-          <span id="waveSubText" class="text-xs font-bold text-stone-200">45s</span>
-          <span class="text-xs text-stone-400 ml-1.5">斬 <strong id="killCountText" class="text-amber-200">0</strong></span>
+        <div id="wavePanel" class="bg-[#231d18]/92 text-[#f3ead8] border-2 border-[#c59b27] rounded-xl px-3.5 pt-1 pb-1.5 text-center shadow-lg min-w-[150px] sm:min-w-[190px]">
+          <div class="flex items-baseline justify-center gap-2 leading-none">
+            <span id="waveTitleText" class="text-xs sm:text-sm font-black text-amber-300">第 1 波</span>
+            <span id="waveSubText" class="text-2xl sm:text-3xl font-black text-stone-50 tabular-nums">45s</span>
+            <span class="text-[11px] text-stone-400">斬 <strong id="killCountText" class="text-amber-200">0</strong></span>
+          </div>
+          <div class="w-full h-1.5 mt-1 bg-stone-700 rounded-full overflow-hidden">
+            <div id="waveBarFill" class="h-full bg-[#c59b27]" style="width:100%"></div>
+          </div>
         </div>
 
         <!-- 右：詞境與暫停 -->
         <div class="flex items-center gap-1.5 pointer-events-auto">
-          <button id="toggleSynergyBtn" class="ink-btn px-2.5 py-1.5 rounded-xl text-xs font-bold shadow flex items-center gap-1" title="查看意象羈絆">
+          <button id="toggleSynergyBtn" class="ink-btn px-2.5 py-1.5 rounded-xl text-xs font-bold shadow flex items-center gap-1" title="查看持有詞句與意象羈絆">
             <span>詞境</span>
             <span id="activeSynergyCount" class="hidden px-1 rounded bg-amber-500/25 text-amber-300 text-[10px]">0</span>
           </button>
@@ -191,7 +195,7 @@
       </div>
       <div class="flex flex-col gap-2">
         <button id="resumeBtn" class="cinnabar-btn py-2.5 rounded-xl font-black text-sm">繼續入陣</button>
-        <button id="pauseSynergyBtn" class="ink-btn py-2 rounded-xl font-bold text-sm">查看詞境與意象</button>
+        <button id="pauseSynergyBtn" class="ink-btn py-2 rounded-xl font-bold text-sm">查看詞句與詞境</button>
         <button id="pauseRestartBtn" class="ink-btn py-2 rounded-xl font-bold text-sm">重新開局 (R)</button>
         <button id="pauseToTitleBtn" class="ink-btn py-2 rounded-xl font-bold text-sm">返回選角</button>
       </div>
@@ -203,7 +207,7 @@
     <div class="xuan-paper rounded-2xl max-w-lg w-full max-h-[82vh] flex flex-col p-4 sm:p-5">
       <div class="flex justify-between items-center border-b border-stone-400 pb-2.5 mb-3">
         <div>
-          <h2 class="text-lg font-black text-stone-900">八大意象與雙意象交匯</h2>
+          <h2 class="text-lg font-black text-stone-900">詞句、意象與雙意象交匯</h2>
           <p class="text-[11px] text-stone-600">詞人天賦 + 詞箋持有張數（每張計 1 點）</p>
         </div>
         <button id="closeSynergyBtn" class="ink-btn px-3 py-1 rounded-lg text-xs font-bold">關閉</button>
@@ -348,7 +352,7 @@
       <div id="ruleBody" class="overflow-y-auto space-y-2 text-xs text-stone-800 leading-relaxed">
         <p><strong>・朱印 3 命與無敵盾：</strong>生命固定 3 點（單局最多恢復 3 次）。持有絕唱「一蓑煙雨任平生」每 30 秒生成 1 層無敵盾優先抵傷。</p>
         <p><strong>・6 格詞箋與 1 級替換：</strong>最多裝備 6 張詞句卡（最高 3 級）。滿 6 格替換時新卡一律從 1 級開始。每局初始 2 次重抽。</p>
-        <p><strong>・八大意象羈絆：</strong>詞人天賦 + 持有詞句卡數（1 張計 1 點），達 2 / 4 / 6 點解鎖流派強化，湊齊指定雙意象可覺醒交匯技。</p>
+        <p><strong>・八大意象羈絆：</strong>詞人天賦 + 持有詞句卡數（1 張計 1 點），達門檻解鎖流派強化（多數意象為 2 / 4 / 6 點；杯酒為 2 / 3 / 4 點；明月、霜雪、金戈、離愁為 2 / 4 / 5 點，詳見「意象總覽」），湊齊指定雙意象可覺醒交匯技。</p>
       </div>
     </div>
   </div>
@@ -358,7 +362,7 @@
   'use strict';
 
   /* ============================================================================
-   * 一、 靜態資料表（六大詞人專屬外觀配置、24 張《宋詞三百首》詞句卡、八大意象）
+   * 一、 靜態資料表（六大詞人專屬外觀配置、24 張宋詞名篇詞句卡（現增為 27 張）、八大意象）
    * ============================================================================ */
 
   const IMAGERY_LIST = ['風雨', '明月', '江海', '霜雪', '杯酒', '金戈', '離愁', '孤舟'];
@@ -374,6 +378,19 @@
     '孤舟': { color: '#2f855a', bg: '#f0fff4', desc: '2點：移速+12%｜4點：對孤立目標傷+30%｜6點：每2.4s孤影斬首領/高血怪' }
   };
 
+  // 各意象解鎖 2 / 4 / 6 境所需點數（依該意象實際可取得的詞句卡數量調整，確保每個意象的最高境界都拿得到）
+  const TIER_REQ = {
+    '風雨': [2, 4, 6], '江海': [2, 4, 6], '孤舟': [2, 4, 6],
+    '明月': [2, 4, 5], '霜雪': [2, 4, 5], '金戈': [2, 4, 5], '離愁': [2, 4, 5],
+    '杯酒': [2, 3, 4]
+  };
+  // 描述文字中的「4點」「6點」改為該意象實際門檻
+  Object.keys(IMAGERY_META).forEach(tag => {
+    const q = TIER_REQ[tag];
+    IMAGERY_META[tag].desc = IMAGERY_META[tag].desc
+      .replace('4點：', `${q[1]}點：`).replace('6點：', `${q[2]}點：`);
+  });
+
   const DUAL_SYNERGIES = [
     { id: 'moon_wine', name: '誰共我，醉明月', src: '辛棄疾〈賀新郎·別茂嘉十二弟〉', req: { '明月': 2, '杯酒': 2 }, desc: '召喚水墨分身協戰（複製主動攻擊卡 45% 傷害）。' },
     { id: 'iron_ice', name: '駕長車踏破賀蘭山缺', src: '岳飛〈滿江紅·怒髮衝冠〉', req: { '金戈': 2, '霜雪': 2 }, desc: '移動留下 2.8 秒冰封軌跡，施加寒意與冰霜傷害。' },
@@ -382,7 +399,7 @@
   ];
 
   const WORD_CARDS = [
-    { id: 'da_jiang', name: '江海寄餘生', short: '江海', rarity: 2, tags: ['江海'], type: 'wave', fx: 'wave_crest', cd: 1.95, dmg: 44, radius: 36, waveLife: 0.75, knockback: 220, color: '#2c7a7b', src: '蘇軾〈臨江仙·夜飲東坡〉', desc: '朝最近敵向推出一道江水浪頭，擊退並沖刷路徑敵人。' },
+    { id: 'da_jiang', name: '江海寄餘生', short: '江海', rarity: 2, tags: ['江海'], type: 'wave', fx: 'wave_crest', cd: 1.95, dmg: 44, radius: 36, waveLife: 0.75, knockback: 220, color: '#2c7a7b', src: '蘇軾〈臨江仙·夜歸臨皋〉', desc: '朝最近敵向推出一道江水浪頭，擊退並沖刷路徑敵人。' },
     { id: 'que_yue', name: '缺月掛疏桐', short: '缺月', rarity: 1, tags: ['明月'], type: 'projectile', fx: 'crescent', cd: 1.15, dmg: 29, speed: 440, pierce: 2, color: '#c59b27', src: '蘇軾〈卜算子·缺月掛疏桐〉', desc: '射出清冷穿透月光波，3級改為雙發月光。' },
     { id: 'qian_li', name: '千里共嬋娟', short: '嬋娟', rarity: 3, tags: ['明月', '江海'], type: 'moon_domain', fx: 'moon_halo', cd: 2.95, dmg: 48, radius: 118, duration: 2.9, color: '#d69e2e', src: '蘇軾〈水調歌頭·明月幾時有〉', desc: '展開隨身月華光環周期震盪，並微幅縮減全冷卻。' },
     { id: 'leng_leng', name: '冷冷清清', short: '冷清', rarity: 2, tags: ['離愁'], type: 'zone', fx: 'sorrow_mist', cd: 2.85, dmg: 22, radius: 78, duration: 3.2, color: '#553c9a', src: '李清照〈聲聲慢·尋尋覓覓〉', desc: '在敵群處生成霜愁寒域，減速並持續造成離愁DOT。' },
@@ -391,6 +408,7 @@
     { id: 'zui_li', name: '把吳鉤看了', short: '吳鉤', rarity: 2, tags: ['金戈'], type: 'slash', fx: 'blade_arc', cd: 1.38, dmg: 52, radius: 82, color: '#b33a2b', src: '辛棄疾〈水龍吟·登建康賞心亭〉', desc: '向前方揮出赤紅劍氣劈砍近身敵群。' },
     { id: 'chui_jiao', name: '怒髮衝冠', short: '衝冠', rarity: 1, tags: ['金戈', '風雨'], type: 'nova', fx: 'ink_shock', cd: 1.85, dmg: 34, radius: 82, knockback: 185, color: '#c53030', src: '岳飛〈滿江紅·怒髮衝冠〉', desc: '怒髮衝冠，迸發近身震波，震退貼身宦官。' },
     { id: 'qi_tun', name: '氣吞萬里如虎', short: '如虎', rarity: 3, tags: ['金戈'], type: 'tiger_charge', fx: 'tiger_wave', cd: 2.75, dmg: 82, radius: 48, waveLife: 0.80, color: '#9b2c2c', src: '辛棄疾〈永遇樂·京口北固亭懷古〉', desc: '猛虎鐵騎衝擊波橫掃前方，3級斬殺縮短全冷卻。' },
+    { id: 'jin_ge', name: '金戈鐵馬', short: '鐵馬', rarity: 1, tags: ['金戈'], type: 'projectile', fx: 'iron_lance', cd: 1.35, dmg: 26, speed: 520, pierce: 4, color: '#9b2c2c', src: '辛棄疾〈永遇樂·京口北固亭懷古〉', desc: '射出高速鐵槍，穿透多名敵人。' },
     { id: 'yang_liu', name: '楊柳岸曉風殘月', short: '殘月', rarity: 2, tags: ['明月', '孤舟'], type: 'orbit', fx: 'orbit_moon', cd: 0.20, dmg: 24, orbitRadius: 70, color: '#c59b27', src: '柳永〈雨霖鈴〉', desc: '召喚殘月繞身旋轉切割近身敵人。' },
     { id: 'mu_ai', name: '暮靄沉沉楚天闊', short: '暮靄', rarity: 1, tags: ['孤舟', '江海'], type: 'expanding_ring', fx: 'mist_ring', cd: 2.25, dmg: 29, radius: 104, color: '#2c3e50', src: '柳永〈雨霖鈴〉', desc: '釋放暮色氣浪掃蕩周圍，並微幅提升全範圍。' },
     { id: 'jin_xiao', name: '今宵酒醒何處', short: '酒醒', rarity: 3, tags: ['孤舟', '杯酒'], type: 'phantom_strike', fx: 'cross_slash', cd: 2.00, dmg: 74, color: '#2b6cb0', src: '柳永〈雨霖鈴〉', desc: '高爆發孤影連斬，優先鎖定首領或高血目標。' },
@@ -400,6 +418,8 @@
     { id: 'yi_suo', name: '一蓑煙雨任平生', short: '煙雨', rarity: 3, tags: ['風雨', '孤舟'], type: 'shield_card', fx: 'shield', cd: 30.0, dmg: 50, radius: 130, color: '#319795', src: '蘇軾〈定風波·莫聽穿林打葉聲〉', desc: '【無敵盾】每 30 秒生成 1 層無敵盾（上限1），抵傷並震退。' },
     { id: 'zhu_zhang', name: '竹杖芒鞋輕勝馬', short: '竹杖', rarity: 1, tags: ['風雨', '孤舟'], type: 'passive_wind', fx: 'breeze_arc', cd: 1.32, dmg: 23, color: '#2f855a', src: '蘇軾〈定風波·莫聽穿林打葉聲〉', desc: '提升移速與拾取範圍，朝前方吹出清風推敵。' },
     { id: 'ba_jiu', name: '把酒問青天', short: '把酒', rarity: 2, tags: ['杯酒', '明月'], type: 'wine_bomb', fx: 'wine_splash', cd: 2.30, dmg: 44, radius: 70, color: '#dd6b20', src: '蘇軾〈水調歌頭·明月幾時有〉', desc: '朝敵群拋出爆炸酒樽；3級擊殺首領機率回 1 命。' },
+    { id: 'ye_yin', name: '夜飲東坡醒復醉', short: '夜飲', rarity: 1, tags: ['杯酒', '孤舟'], type: 'wine_bomb', fx: 'wine_splash', cd: 2.0, dmg: 32, radius: 62, color: '#dd6b20', src: '蘇軾〈臨江仙·夜歸臨皋〉', desc: '朝敵群拋出酒樽，落地濺開酒浪。' },
+    { id: 'yi_qu', name: '一曲新詞酒一杯', short: '新詞', rarity: 2, tags: ['杯酒', '離愁'], type: 'projectile', fx: 'wine_drop', cd: 1.25, dmg: 25, speed: 400, pierce: 1, color: '#dd6b20', src: '晏殊〈浣溪沙·一曲新詞酒一杯〉', desc: '射出一滴醇酒，酒香穿敵而過。' },
     { id: 'jing_tao', name: '凍雲黯淡天氣', short: '凍雲', rarity: 3, tags: ['江海', '霜雪'], type: 'ice_wave', fx: 'ice_crest', cd: 2.55, dmg: 66, radius: 44, waveLife: 0.80, color: '#2b6cb0', src: '柳永〈夜半樂·凍雲黯淡天氣〉', desc: '推出冰寒浪頭沖刷敵人並疊加寒意；3級四向齊發。' },
     { id: 'chun_jiang', name: '對瀟瀟暮雨灑江天', short: '暮雨', rarity: 1, tags: ['江海', '風雨'], type: 'bounce_ripple', fx: 'ripple_orb', cd: 1.32, dmg: 25, bounces: 3, color: '#2b6cb0', src: '柳永〈八聲甘州·對瀟瀟暮雨灑江天〉', desc: '射出彈跳水紋波在敵群間連續彈射。' },
     { id: 'qian_shan', name: '揀盡寒枝不肯棲', short: '寒枝', rarity: 1, tags: ['霜雪', '孤舟'], type: 'frost_bolt', fx: 'ice_shard', cd: 1.22, dmg: 27, chill: 1, color: '#3182ce', src: '蘇軾〈卜算子·缺月掛疏桐〉', desc: '高速射出寒枝冰針，命中疊加寒意層數。' },
@@ -411,42 +431,42 @@
   // 六大詞人專屬配色、法寶與服飾細節
   const POETS = [
     {
-      id: 'sushi', name: '蘇軾', title: '東坡', prop: 'hat',
+      id: 'sushi', titleLabel: '號', name: '蘇軾', title: '東坡', prop: 'hat',
       appearanceDesc: '高頂雙層東坡巾・青衫廣袖・腰懸赤紅酒葫蘆',
       signatureCardId: 'da_jiang', initTags: { '江海': 1, '杯酒': 1 },
       passiveName: '曠達', passiveDesc: '觸發【杯酒】時移速 +20%（2.5s）。',
       color: '#236b6c', robeTrim: '#d97706', speed: 195, pickupRange: 75
     },
     {
-      id: 'liqingzhao', name: '李清照', title: '易安', prop: 'hairpin',
+      id: 'liqingzhao', titleLabel: '號', name: '李清照', title: '易安', prop: 'hairpin',
       appearanceDesc: '凌雲高髻金步搖・藕荷流仙長裙・素手執狼毫',
       signatureCardId: 'leng_leng', initTags: { '離愁': 1, '風雨': 1 },
       passiveName: '易安', passiveDesc: 'DOT 與減速 +30%，DOT 敵死留墨跡。',
       color: '#6b46c1', robeTrim: '#f6ad55', speed: 190, pickupRange: 80
     },
     {
-      id: 'xinqiji', name: '辛棄疾', title: '稼軒', prop: 'sword',
+      id: 'xinqiji', titleLabel: '號', name: '辛棄疾', title: '稼軒', prop: 'sword',
       appearanceDesc: '烈紅英雄束髮巾・玄鐵肩甲披風・背負雙股吳鉤',
       signatureCardId: 'zui_li', initTags: { '金戈': 1, '杯酒': 1 },
       passiveName: '稼軒', passiveDesc: '擊殺疊豪氣（最高30層，增傷與範圍）。',
       color: '#a82e20', robeTrim: '#ecc94b', speed: 200, pickupRange: 72
     },
     {
-      id: 'liuyong', name: '柳永', title: '屯田', prop: 'fan',
+      id: 'liuyong', titleLabel: '官稱', name: '柳永', title: '屯田', prop: 'fan',
       appearanceDesc: '白衣儒生折角巾・金邊青衫・手持灑金摺扇',
       signatureCardId: 'yang_liu', initTags: { '明月': 1, '孤舟': 1 },
       passiveName: '行旅', passiveDesc: '移動每 350px 射出殘月刃並增拾取範圍。',
       color: '#b7891c', robeTrim: '#fefcbf', speed: 208, pickupRange: 85
     },
     {
-      id: 'yanshu', name: '晏殊', title: '元獻', prop: 'jade',
+      id: 'yanshu', titleLabel: '諡', name: '晏殊', title: '元獻', prop: 'jade',
       appearanceDesc: '雙翅宰相烏紗冠・絳紫錦緞朝袍・腰佩翠玉環',
       signatureCardId: 'wu_ke', initTags: { '風雨': 1, '離愁': 1 },
       passiveName: '春風', passiveDesc: '升級選牌時加速 +25% 並震開近敵。',
       color: '#9e286b', robeTrim: '#68d391', speed: 195, pickupRange: 82
     },
     {
-      id: 'yuefei', name: '岳飛', title: '武穆', prop: 'spear',
+      id: 'yuefei', titleLabel: '諡', name: '岳飛', title: '武穆', prop: 'spear',
       appearanceDesc: '銀盔朱纓帥字旗・魚鱗明光重鎧・手持丈八瀝泉槍',
       signatureCardId: 'chui_jiao', initTags: { '金戈': 1, '風雨': 1 },
       passiveName: '精忠', passiveDesc: '受創後 4 秒內全傷害 +35%。',
@@ -675,9 +695,10 @@
     IMAGERY_LIST.forEach(tag => {
       const c = counts[tag] || 0;
       if (c > topVal) { topVal = c; topTag = tag; }
-      if (c >= 6) { nextActive[tag] = 6; maxTierReached = Math.max(maxTierReached, 6); }
-      else if (c >= 4) { nextActive[tag] = 4; maxTierReached = Math.max(maxTierReached, 4); }
-      else if (c >= 2) { nextActive[tag] = 2; maxTierReached = Math.max(maxTierReached, 2); }
+      const q = TIER_REQ[tag] || [2, 4, 6];
+      if (c >= q[2]) { nextActive[tag] = 6; maxTierReached = Math.max(maxTierReached, 6); }
+      else if (c >= q[1]) { nextActive[tag] = 4; maxTierReached = Math.max(maxTierReached, 4); }
+      else if (c >= q[0]) { nextActive[tag] = 2; maxTierReached = Math.max(maxTierReached, 2); }
     });
 
     const nextDuals = [];
@@ -894,7 +915,7 @@
         const tagBadges = c.tags.map(t => {
           const curCnt = run.imageryCounts[t] || 0;
           const nextCnt = opt.kind === 'NEW_CARD' && !opt.isReplace ? curCnt + 1 : curCnt;
-          const milestoneHit = (opt.kind === 'NEW_CARD' && !opt.isReplace) && (nextCnt === 2 || nextCnt === 4 || nextCnt === 6);
+          const milestoneHit = (opt.kind === 'NEW_CARD' && !opt.isReplace) && (TIER_REQ[t] || [2, 4, 6]).includes(nextCnt);
           return `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${milestoneHit ? 'ring-1 ring-[#b33a2b]' : ''}" style="color:${IMAGERY_META[t].color};background:${IMAGERY_META[t].bg};">${t}${milestoneHit ? `→${nextCnt}境!` : ''}</span>`;
         }).join('');
 
@@ -3210,7 +3231,7 @@
         ctx.strokeStyle = '#fffaf0';
         ctx.lineWidth = 1.2;
         ctx.stroke();
-      } else if (proj.fx === 'ice_shard' || proj.fx === 'water_lance' || proj.fx === 'rain_needle') {
+      } else if (proj.fx === 'ice_shard' || proj.fx === 'water_lance' || proj.fx === 'rain_needle' || proj.fx === 'iron_lance') {
         // 寒枝冰針 / 千里煙波 / 細雨墨彈：銳利菱形水墨飛針＋白芯高光
         ctx.rotate(ang);
         ctx.fillStyle = proj.color || '#3182ce';
@@ -3229,6 +3250,19 @@
         ctx.lineTo(-proj.radius * 0.9, 0);
         ctx.lineTo(0, -proj.radius * 0.28);
         ctx.closePath();
+        ctx.fill();
+      } else if (proj.fx === 'wine_drop') {
+        // 一曲新詞酒一杯：琥珀酒滴
+        ctx.rotate(ang);
+        ctx.fillStyle = proj.color || '#dd6b20';
+        ctx.beginPath();
+        ctx.moveTo(proj.radius * 1.9, 0);
+        ctx.quadraticCurveTo(0, proj.radius * 1.25, -proj.radius * 1.1, 0);
+        ctx.quadraticCurveTo(0, -proj.radius * 1.25, proj.radius * 1.9, 0);
+        ctx.fill();
+        ctx.fillStyle = '#fffaf0';
+        ctx.beginPath();
+        ctx.arc(proj.radius * 0.2, -proj.radius * 0.25, proj.radius * 0.3, 0, Math.PI * 2);
         ctx.fill();
       } else if (proj.fx === 'petal') {
         // 無可奈何花落去：落紅雙瓣花影
@@ -3553,9 +3587,24 @@
       buffEl.classList.remove('flex');
     }
 
-    document.getElementById('waveTitleText').textContent =
-      run.wavePhase === 'INTERVAL' ? `下波 ${run.wave + 1}` : `第 ${run.wave} 波`;
-    document.getElementById('waveSubText').textContent = `${Math.max(0, Math.ceil(run.waveTimer))}s`;
+    {
+      const inInterval = run.wavePhase === 'INTERVAL';
+      const total = inInterval ? 5.0 : getWaveDuration(run.wave);
+      const left = Math.max(0, run.waveTimer);
+      const bossAlive = !inInterval && left <= 0 && run.enemies.some(e => e.isBoss && e.hp > 0);
+      const urgent = !inInterval && !bossAlive && left <= 10;
+      const titleEl = document.getElementById('waveTitleText');
+      const subEl = document.getElementById('waveSubText');
+      const barEl = document.getElementById('waveBarFill');
+      const panelEl = document.getElementById('wavePanel');
+      titleEl.textContent = inInterval ? `休整・下波 ${run.wave + 1}` : `第 ${run.wave} 波`;
+      subEl.textContent = bossAlive ? '討伐首領' : `${Math.ceil(left)}s`;
+      subEl.className = 'font-black tabular-nums ' + (bossAlive ? 'text-base sm:text-xl text-red-300 animate-pulse'
+        : 'text-2xl sm:text-3xl ' + (urgent ? 'text-red-300 animate-pulse' : (inInterval ? 'text-teal-200' : 'text-stone-50')));
+      barEl.style.width = `${bossAlive ? 100 : Math.max(0, Math.min(100, (left / total) * 100))}%`;
+      barEl.className = 'h-full ' + (bossAlive ? 'bg-red-500' : (urgent ? 'bg-red-500' : (inInterval ? 'bg-teal-400' : 'bg-[#c59b27]')));
+      panelEl.style.borderColor = (urgent || bossAlive) ? '#f87171' : (inInterval ? '#2dd4bf' : '#c59b27');
+    }
     document.getElementById('killCountText').textContent = run.kills;
 
     const activeCount = Object.keys(run.activeSynergies).length + run.activeDuals.length;
@@ -3581,6 +3630,18 @@
     }
 
     const slotsEl = document.getElementById('slotsContainer');
+    if (!slotsEl.dataset.bound) {
+      slotsEl.dataset.bound = '1';
+      slotsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.slot-btn');
+        if (!btn) return;
+        e.stopPropagation();
+        toggleSlotTooltip(Number(btn.getAttribute('data-slot-idx')));
+      });
+    }
+    const slotsKey = run.slots.map(sl => sl.cardId + ':' + sl.level).join('|') + '#' + inspectedSlotIndex;
+    if (slotsEl.dataset.key !== slotsKey) {
+    slotsEl.dataset.key = slotsKey;
     let slotsHtml = '';
     for (let i = 0; i < 6; i++) {
       const slot = run.slots[i];
@@ -3598,7 +3659,7 @@
               <span class="flex items-center gap-0.5">${dots}</span>
             </div>
             <div class="w-full h-1 bg-stone-400/40 rounded-full overflow-hidden">
-              <div class="h-full bg-[#b33a2b]" style="width:${readyPct}%"></div>
+              <div data-cd-bar="${i}" class="h-full bg-[#b33a2b]" style="width:${readyPct}%"></div>
             </div>
           </button>
         `;
@@ -3611,13 +3672,28 @@
       }
     }
     slotsEl.innerHTML = slotsHtml;
-    slotsEl.querySelectorAll('.slot-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const idx = Number(btn.getAttribute('data-slot-idx'));
-        toggleSlotTooltip(idx);
-      });
+    }
+    // 每幀只更新冷卻條寬度，不重建按鈕（否則點擊會被打斷）
+    slotsEl.querySelectorAll('[data-cd-bar]').forEach(bar => {
+      const sl = run.slots[Number(bar.getAttribute('data-cd-bar'))];
+      if (!sl) return;
+      const cdMax = Math.max(0.1, sl.maxCd || 0.1);
+      bar.style.width = `${Math.max(0, Math.min(100, Math.round((1 - sl.timer / cdMax) * 100)))}%`;
     });
+  }
+
+  // 詞句卡詳情：出處、效果、目前單次傷害與冷卻（數值與實際施放公式一致）
+  function cardDetailHtml(c, slot) {
+    const lvMult = 1 + (slot.level - 1) * 0.35;
+    const dmg = c.dmg ? Math.round(c.dmg * lvMult * getAtkMult(run)) : null;
+    const cd = slot.maxCd || c.cd;
+    const stats = [];
+    if (dmg !== null && c.type !== 'shield_card') stats.push(`單次傷害 約 ${dmg}`);
+    stats.push(c.type === 'orbit' ? `觸發間隔 ${cd.toFixed(2)}s` : `冷卻 ${cd.toFixed(2)}s`);
+    return `<div class="text-stone-400 mb-0.5">${c.src}</div>`
+      + `<div>${c.desc}</div>`
+      + `<div class="mt-1 text-amber-200">${stats.join('｜')}</div>`
+      + `<div class="mt-0.5 text-stone-400">再次選到同一詞句可升級（目前 Lv.${slot.level}）</div>`;
   }
 
   function toggleSlotTooltip(idx) {
@@ -3632,7 +3708,7 @@
     const slot = run.slots[idx];
     const c = WORD_CARDS.find(w => w.id === slot.cardId);
     document.getElementById('slotTooltipTitle').textContent = `「${c.name}」Lv.${slot.level}（${c.tags.join('・')}）`;
-    document.getElementById('slotTooltipDesc').textContent = `${c.src}｜${c.desc}`;
+    document.getElementById('slotTooltipDesc').innerHTML = cardDetailHtml(c, slot);
     tip.classList.remove('hidden');
     updateHud();
   }
@@ -3771,7 +3847,7 @@
               <div>
                 <div class="flex items-center gap-1">
                   <span class="text-base font-black text-stone-900">${poet.name}</span>
-                  <span class="text-[10px] text-stone-500">號${poet.title}</span>
+                  <span class="text-[10px] text-stone-500">${poet.titleLabel}${poet.title}</span>
                 </div>
                 <div class="text-[10px] text-stone-600 leading-tight mt-0.5">${poet.appearanceDesc}</div>
               </div>
@@ -3852,7 +3928,22 @@
       drawerAutoPaused = true;
     }
     const content = document.getElementById('synergyDetailContent');
-    let html = `<div class="font-bold text-stone-900">✦ 雙意象交匯</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">`;
+    let html = '';
+    if (run && run.slots.length) {
+      html += `<div class="font-bold text-stone-900">✦ 我的詞句</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">`;
+      run.slots.forEach(slot => {
+        const c = WORD_CARDS.find(w => w.id === slot.cardId);
+        if (!c) return;
+        html += `
+          <div class="p-2 rounded-lg border bg-white/60 border-stone-400">
+            <div class="font-black text-stone-900">「${c.name}」<span class="text-[10px] text-[#b33a2b]">Lv.${slot.level}</span> <span class="text-[10px] text-stone-500">${c.tags.join('・')}</span></div>
+            <div class="text-[10px] text-stone-500">${c.src}</div>
+            <div class="text-[11px] text-stone-700 mt-0.5">${c.desc}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    }
+    html += `<div class="font-bold text-stone-900">✦ 雙意象交匯</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">`;
     DUAL_SYNERGIES.forEach(ds => {
       const active = run && run.activeDuals.some(d => d.id === ds.id);
       html += `
@@ -3988,7 +4079,7 @@
     if (document.getElementById('ruleSources')) return;
     const rows = WORD_CARDS.map(c => `<div>「${c.name}」— ${c.src}</div>`).join('')
       + DUAL_SYNERGIES.map(d => `<div>【交匯】「${d.name}」— ${d.src}</div>`).join('');
-    body.insertAdjacentHTML('beforeend', `<div id="ruleSources" class="pt-2 border-t border-stone-400"><p class="font-bold mb-1">📚 詞句出處（皆出自《宋詞三百首》）</p><div class="text-[11px] space-y-0.5">${rows}</div></div>`);
+    body.insertAdjacentHTML('beforeend', `<div id="ruleSources" class="pt-2 border-t border-stone-400"><p class="font-bold mb-1">📚 詞句出處（皆為宋詞名篇，依各詞原題標示）</p><div class="text-[11px] space-y-0.5">${rows}</div></div>`);
   }
   document.getElementById('startRuleBtn').addEventListener('click', () => {
     renderRuleSources();
